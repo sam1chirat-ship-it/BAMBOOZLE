@@ -133,6 +133,31 @@
     text-shadow:0 0 10px rgba(255,244,224,.5),0 0 26px rgba(178,108,255,.5)}
   .cardtxt{margin-top:10px;font-size:16px;line-height:1.5}
   .hint{color:var(--muted);font-size:13px;margin-top:10px;line-height:1.45;font-style:italic}
+/* ⓘ : la consigne passe derrière un petit repère en haut à droite de la carte (récap design 21/12) */
+.card:has(.ibtn){position:relative}
+.card:has(.ibtn)>.eyebrow{padding-right:40px}
+.ibtn{all:unset;box-sizing:border-box;position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;
+  border:1.5px solid rgba(255,244,224,.45);color:var(--cream2);font:italic 700 15px/23px Georgia,serif;text-align:center;cursor:pointer;z-index:3}
+.ibtn::before{content:"";position:absolute;inset:-9px}
+.ibtn[aria-expanded="true"]{background:var(--cream2);color:#1b0f33;border-color:var(--cream2)}
+.ibtn:focus-visible{outline:2px solid var(--nblue);outline-offset:3px}
+.ibub{position:absolute;top:46px;left:12px;right:12px;z-index:4;background:#1d1036;border:1.5px solid var(--line);border-radius:12px;
+  padding:12px 14px;font-size:14px;line-height:1.45;color:var(--cream2);box-shadow:0 12px 30px rgba(0,0,0,.55);text-align:left;
+  transform-origin:top right;animation:ibIn .22s cubic-bezier(.22,1,.36,1)}
+.ibub[hidden]{display:none}
+@keyframes ibIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+/* raison d'un bouton grisé */
+.why{color:var(--muted);font-size:13px;text-align:center;margin-top:6px}
+.why[hidden]{display:none}
+button:disabled.b-gold{opacity:.45;cursor:not-allowed}
+/* maintenir pour confirmer : le bouton se remplit, lâcher trop tôt le vide 2,5 fois plus vite */
+.hold{position:relative;overflow:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.hold .holdfill{position:absolute;inset:0;background:rgba(255,77,90,.42);transform:scaleX(var(--p,0));transform-origin:left center;pointer-events:none}
+.hold .holdlbl{position:relative}
+/* code TV refusé : le champ fait non de la tête */
+#tvcode.shake{animation:shake .26s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.ibub,#tvcode.shake{animation:none}}
 
   .btnrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:stretch}
   .btnrow>button:first-child{flex:1 1 100%}
@@ -1093,7 +1118,7 @@ fr:{sub:"Bamboozled — régie officielle",lang:"EN",logC:"JOURNAL — TOUCHER P
  dbContractWin:(a,b,v)=>"📜 Contrat rempli : <b>"+a+"</b> répond juste et prend "+v+" points à <b>"+b+"</b>.",
  dbContractLost:(a,b)=>"📜 Contrat honoré : <b>"+a+"</b> empoche 100 points sur l'échec de <b>"+b+"</b>.",
  bankOut:"⚠️ Toutes les questions de cette catégorie ont été posées : elles vont recommencer. Réinitialisez l'historique dans les réglages pour repartir à neuf.",
- angSkipBtn:"😇 Passer la question (Angel Pass)",mcBtn:(g,l)=>"🔢 Choix multiples (+"+g+" / −"+l+")",mcTv:"CHOIX MULTIPLES",undoT:"Revenir en arrière (annule la dernière action)",undoLog:"↩️ Retour en arrière : la dernière action est annulée.",mcHint:"Le candidat annonce sa lettre : touchez-la, le jeu vérifie seul.",
+ angSkipBtn:"😇 Passer la question (Angel Pass)",mcBtn:(g,l)=>"🔢 Choix multiples (+"+g+" / −"+l+")",mcTv:"CHOIX MULTIPLES",infoL:"Plus d'infos",need2Short:"Ajoutez au moins 2 candidats pour commencer.",holdTip:"Maintenir pour confirmer",fiShort:s=>"Score gelé à "+s+". 5 bonnes réponses en 60 s, à cloche-pied · une erreur tolérée · passes libres.",undoT:"Revenir en arrière (annule la dernière action)",undoLog:"↩️ Retour en arrière : la dernière action est annulée.",mcHint:"Le candidat annonce sa lettre : touchez-la, le jeu vérifie seul.",
  angSkipLog:(n,r)=>"😇 <b>"+n+"</b> brûle un Angel Pass pour écarter la question ("+r+" restant"+(r>1?"s":"")+").",
  hardTag:"QUESTION D'EXPERT",
  diffTitle:"Difficulté des questions",diffShort:{facile:"Facile",normal:"Normal",difficile:"Difficile"},
@@ -1303,7 +1328,7 @@ en:{sub:"Bamboozled — official host console",lang:"IT",logC:"LOG — TAP TO EX
  dbContractWin:(a,b,v)=>"📜 Contract broken: <b>"+a+"</b> answers correctly and takes "+v+" points from <b>"+b+"</b>.",
  dbContractLost:(a,b)=>"📜 Contract fulfilled: <b>"+a+"</b> pockets 100 points on <b>"+b+"</b>'s miss.",
  bankOut:"⚠️ Every question in this category has been asked: they will start over. Reset the history in the settings for a clean slate.",
- angSkipBtn:"😇 Skip this question (Angel Pass)",mcBtn:(g,l)=>"🔢 Multiple choice (+"+g+" / −"+l+")",mcTv:"MULTIPLE CHOICE",undoT:"Go back (undo the last action)",undoLog:"↩️ Going back: the last action is undone.",mcHint:"The contestant calls a letter: tap it, the game checks it.",
+ angSkipBtn:"😇 Skip this question (Angel Pass)",mcBtn:(g,l)=>"🔢 Multiple choice (+"+g+" / −"+l+")",mcTv:"MULTIPLE CHOICE",infoL:"More info",need2Short:"Add at least 2 contestants to start.",holdTip:"Hold to confirm",fiShort:s=>"Score frozen at "+s+". 5 correct answers in 60 s, on one leg · one wrong answer allowed · unlimited passes.",undoT:"Go back (undo the last action)",undoLog:"↩️ Going back: the last action is undone.",mcHint:"The contestant calls a letter: tap it, the game checks it.",
  angSkipLog:(n,r)=>"😇 <b>"+n+"</b> burns an Angel Pass to skip the question ("+r+" left).",
  hardTag:"EXPERT QUESTION",
  diffTitle:"Question difficulty",diffShort:{facile:"Easy",normal:"Normal",difficile:"Hard"},
@@ -1458,7 +1483,7 @@ I18N.it=Object.assign({},I18N.en,{
  dbContractWin:(a,b,v)=>"📜 Contratto infranto: <b>"+a+"</b> risponde giusto e prende "+v+" punti a <b>"+b+"</b>.",
  dbContractLost:(a,b)=>"📜 Contratto rispettato: <b>"+a+"</b> incassa 100 punti sull'errore di <b>"+b+"</b>.",
  bankOut:"⚠️ Tutte le domande di questa categoria sono già state fatte: ricominceranno. Azzera lo storico nelle impostazioni per ripartire da capo.",
- angSkipBtn:"😇 Salta la domanda (Angel Pass)",mcBtn:(g,l)=>"🔢 Risposta multipla (+"+g+" / −"+l+")",mcTv:"RISPOSTA MULTIPLA",undoT:"Torna indietro (annulla l'ultima azione)",undoLog:"↩️ Si torna indietro: l'ultima azione è annullata.",mcHint:"Il concorrente dice una lettera: toccala, il gioco controlla da solo.",
+ angSkipBtn:"😇 Salta la domanda (Angel Pass)",mcBtn:(g,l)=>"🔢 Risposta multipla (+"+g+" / −"+l+")",mcTv:"RISPOSTA MULTIPLA",infoL:"Più informazioni",need2Short:"Aggiungi almeno 2 concorrenti per iniziare.",holdTip:"Tieni premuto per confermare",fiShort:s=>"Punteggio congelato a "+s+". 5 risposte giuste in 60 s, su una gamba sola · un errore tollerato · passi illimitati.",undoT:"Torna indietro (annulla l'ultima azione)",undoLog:"↩️ Si torna indietro: l'ultima azione è annullata.",mcHint:"Il concorrente dice una lettera: toccala, il gioco controlla da solo.",
  angSkipLog:(n,r)=>"😇 <b>"+n+"</b> brucia un Angel Pass per scartare la domanda ("+r+" rimasti).",
  bz3:"Tre errori di fila!",
  bzSaved:(w,n)=>"💥 "+w+" <b>"+n+"</b> sfiora il Bamboozled… ma la Golden Mudhut assorbe il colpo!",
@@ -2257,10 +2282,10 @@ function tvModal(){
   i.setAttribute("autocomplete","off");i.setAttribute("autocapitalize","characters");i.setAttribute("autocorrect","off");i.setAttribute("spellcheck","false");
   let saved="";try{saved=sessionStorage.getItem(TV_CODE_KEY)||""}catch(e){}
   i.value=tvCleanCode(typed!==null?typed:saved);
-  i.oninput=()=>{const c=tvCleanCode(i.value);if(c!==i.value)i.value=c};
+  i.oninput=()=>{const c=tvCleanCode(i.value);if(c!==i.value)i.value=c;if(TV_CODE_RE.test(c))submit()};
   i.onkeydown=e=>{if(e.key==="Enter")submit()};
   sheet.insertBefore(i,B);
-  if(TV.err&&t[TV.err])sheet.insertBefore(say("tvstat err",t[TV.err]),B);
+  if(TV.err&&t[TV.err]){sheet.insertBefore(say("tvstat err",t[TV.err]),B);i.classList.add("shake");i.setAttribute("aria-invalid","true")}
 }
 /* Retour au premier plan ou réseau revenu : on retente tout de suite si une session est en cours. */
 function tvWake(){if(TV.code&&!TV.ws){TV.retry=0;tvDial()}}
@@ -3239,6 +3264,55 @@ function dareSlip(i){const p=S.players[i];p.score=Math.max(0,p.score-25);
 function dareDrop(i,j){const p=S.players[i];const d=p.dares.splice(j,1)[0];
   log(T().dareDrop(d.t,p.name));refreshDares()}
 
+/* =============== ⓘ : CONSIGNES DERRIÈRE UN REPÈRE ===============
+   L'écran ne montre que l'indispensable ; le mode d'emploi s'ouvre au toucher du ⓘ.
+   Une seule bulle ouverte ; Échap la ferme et rend le focus ; toucher ailleurs la ferme. */
+let INFO_N=0;
+function info(html){const id="ib"+(++INFO_N);
+  return '<button type="button" class="ibtn" aria-label="'+T().infoL+'" aria-expanded="false" aria-controls="'+id+'" onclick="infoToggle(this)">i</button>'+
+    '<div class="ibub" id="'+id+'" hidden>'+html+'</div>'}
+function infoClose(focus){const b=document.querySelector('.ibtn[aria-expanded="true"]');if(!b)return;
+  b.setAttribute("aria-expanded","false");const u=document.getElementById(b.getAttribute("aria-controls"));if(u)u.hidden=true;if(focus)b.focus()}
+function infoToggle(b){const open=b.getAttribute("aria-expanded")==="true";infoClose(false);if(open)return;
+  b.setAttribute("aria-expanded","true");const u=document.getElementById(b.getAttribute("aria-controls"));if(u)u.hidden=false}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector('.ibtn[aria-expanded="true"]')){e.stopPropagation();infoClose(true)}},true);
+document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest(".ibtn,.ibub")))infoClose(false)},true);
+
+/* =============== MAINTENIR POUR CONFIRMER ===============
+   Pour une action qui efface : il faut garder le doigt HOLD_MS. Lâcher trop tôt vide la
+   barre HOLD_DRAIN fois plus vite et rappelle la consigne. Espace ou Entrée gardés au clavier ;
+   VoiceOver (clic sans pointeur, detail 0) passe par une demande de confirmation. */
+const HOLD_MS=1200,HOLD_DRAIN=2.5,HOLD_TIP_MS=1600;
+const HOLD_ACTS={reset:()=>{S=null;undoReset();render()}};
+const HOLD_ASK={reset:()=>askResetGame()};
+let HOLD=null;
+function holdBtn(label,cls,act){
+  return '<button type="button" class="'+cls+' hold" data-act="'+act+'" title="'+T().holdTip+'" onclick="holdClick(event,this)">'+
+    '<i class="holdfill" aria-hidden="true"></i><span class="holdlbl">'+label+'</span></button>'}
+function holdStart(b){if(HOLD&&HOLD.b===b){HOLD.on=true;return}
+  HOLD={b,p:0,on:true,t:performance.now()};requestAnimationFrame(holdTick)}
+function holdTick(now){const h=HOLD;if(!h)return;
+  if(!h.b.isConnected){HOLD=null;return}
+  const dt=Math.max(0,now-h.t);h.t=now;
+  h.p=Math.max(0,Math.min(1,h.p+(h.on?1:-HOLD_DRAIN)*dt/HOLD_MS));
+  h.b.style.setProperty("--p",h.p.toFixed(3));
+  if(h.p>=1){HOLD=null;buzz([30,40,60]);HOLD_ACTS[h.b.dataset.act]();return}
+  if(!h.on&&h.p<=0){HOLD=null;return}
+  requestAnimationFrame(holdTick)}
+function holdEnd(b,tip){if(!HOLD||HOLD.b!==b)return;HOLD.on=false;if(tip)holdTipShow(b)}
+function holdTipShow(b){const l=b.querySelector(".holdlbl");if(!l||b._tip)return;
+  const old=l.textContent;b._tip=true;l.textContent=T().holdTip;
+  setTimeout(()=>{if(b.isConnected)l.textContent=old;b._tip=false},HOLD_TIP_MS)}
+function holdClick(e,b){if(e.detail===0&&HOLD_ASK[b.dataset.act])HOLD_ASK[b.dataset.act]()}
+const holdOf=e=>e.target&&e.target.closest?e.target.closest(".hold"):null;
+document.addEventListener("pointerdown",e=>{const b=holdOf(e);if(!b||e.button>0)return;
+  try{b.setPointerCapture(e.pointerId)}catch(_){}holdStart(b)});
+["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,e=>{const b=holdOf(e);if(b)holdEnd(b,true)}));
+document.addEventListener("keydown",e=>{const b=holdOf(e);if(!b||(e.key!==" "&&e.key!=="Enter"))return;
+  e.preventDefault();if(!e.repeat)holdStart(b)});
+document.addEventListener("keyup",e=>{const b=holdOf(e);if(!b||(e.key!==" "&&e.key!=="Enter"))return;
+  e.preventDefault();holdEnd(b,false)});
+
 /* =============== RETOUR ARRIÈRE (commande de l'animateur) ===============
    Avant chaque appui sur la scène ou sur un podium, l'état S est photographié
    (JSON, comme l'export). ↩️ remet la dernière photo différente de l'état
@@ -4178,7 +4252,7 @@ function render(){
     st.innerHTML='<div class="card spot" style="text-align:center;border-color:var(--nyellow)"><i class="bulbs" aria-hidden="true"></i>'+
       '<div class="cardtitle" style="color:var(--nyellow);font-size:32px">'+T().winT(p.name)+'</div>'+
       '<div class="cardtxt">'+T().winX(fmt(p.score))+'</div>'+collectorHTML()+
-      '<div class="btnrow"><button class="b-gold" onclick="askResetGame()">'+T().newShow+'</button></div></div>';
+      '<div class="btnrow">'+holdBtn(T().newShow,"b-gold","reset")+'</div></div>';
     return;
   }
 
@@ -4187,7 +4261,7 @@ function render(){
     if(!S.final.started){
       st.innerHTML='<div class="card" style="border-color:var(--nyellow)"><div class="eyebrow">'+T().fiT+'</div>'+
         '<div class="cardtitle" style="color:var(--nyellow)">'+T().fiFace(p.name)+'</div>'+
-        '<div class="cardtxt">'+T().fiX(fmt(p.score))+'</div>'+
+        '<div class="cardtxt">'+T().fiShort(fmt(p.score))+'</div>'+info(T().fiX(fmt(p.score)))+
         '<div class="btnrow"><button class="b-gold" onclick="finalBegin()">'+T().fiGo+'</button></div></div>';
     }else{
       st.innerHTML='<div class="timer" id="timer">'+S.timer+' s</div>'+
@@ -4197,7 +4271,7 @@ function render(){
           '<button class="b-ghost" onclick="finalPass()" style="border-color:var(--nviolet);color:var(--nviolet)">'+T().fiPass+'</button>':
         '<button class="b-gold" onclick="finalAnswer(true)">'+T().ok+'</button><button class="b-rd" onclick="finalAnswer(false)">'+T().miss+'</button>')+
         '<button class="b-mg b-sm" onclick="finalFault()">'+T().fiFault+'</button></div>'+
-        '<div class="hint">'+T().fiHint+'</div></div>';
+        info(T().fiHint)+'</div>';
       updTimer();
     }
     return;
@@ -4226,9 +4300,9 @@ function render(){
       '<button class="b-gold" onclick="answer(true,true)">'+T().okB+' +'+(g+50)+'</button>'+
       '<button class="b-rd" onclick="answer(false,false)">'+T().miss+' −'+lossFor(p)+'</button>')+
       '</div>')+
-      (S.mc?'<div class="hint">'+T().mcHint+'</div>':'<div class="challenge"><b>'+T().chipTitle+'</b>'+S.bonus+T().chipTail+'</div>')+
+      (S.mc?info(T().mcHint)+'':'<div class="challenge"><b>'+T().chipTitle+'</b>'+S.bonus+T().chipTail+'</div>')+
       (S.isFriends?'<div class="hint" style="color:var(--nmint)">'+T().friendsHint+'</div>':'')+
-      (S.showA?'<div class="hint">'+T().hQ+'</div>':'')+
+      (S.showA?info(T().hQ)+'':'')+
       '</div>';
   }
   else if(S.phase==="action"){
@@ -4238,7 +4312,7 @@ function render(){
       '<button class="b-cy" onclick="actionWango()">'+T().actWango+'</button>'+
       '<button class="b-mg" onclick="actionGoogle()">'+T().actGoogle(S.wangoDouble)+'</button>'+
       (p.mudhut===0&&p.score>=75?'<button class="b-ghost" onclick="payMudhut()">'+T().actHut+'</button>':'')+
-      '</div><div class="hint">'+T().actHint+'</div></div>';
+      '</div>'+info(T().actHint)+'</div>';
   }
   else if(S.phase==="wango"){
     const W=S.wango,L=D().LV[W.lvl-1];
@@ -4254,7 +4328,7 @@ function render(){
         (W.showA?'<div class="atext">'+T().ans+W.q.ans+'</div>':'')+
         '<div class="btnrow">'+(!W.showA?'<button class="b-cy" onclick="S.wango.showA=true;render()">'+T().reveal+'</button>':
         '<button class="b-gold" onclick="wangoOK()">'+T().wgOKb(L.g)+'</button><button class="b-rd" onclick="wangoFail()">'+T().wgKOb(50*L.n)+'</button>')+'</div>'+
-        '<div class="hint">'+T().wgHint+'</div></div>';
+        info(T().wgHint)+'</div>';
     }
   }
   else if(S.phase==="ring"){
@@ -4270,14 +4344,14 @@ function render(){
         '<div class="btnrow"><button class="b-gold" onclick="bjHit()">'+T().bjHit+'</button>'+
         '<button class="b-cy" onclick="bjStand()">'+T().bjStand+'</button></div>':
         '<div class="hint" style="text-align:center;color:var(--nyellow)">'+(b.state==="bust"?T().bjBust:T().bjWait)+'</div>')+
-      '<div class="hint">'+T().bjHint+'</div></div>';
+      info(T().bjHint)+'</div>';
   }
   else if(S.phase==="yank"){
     st.innerHTML='<div class="card live drop-in station" style="border-color:var(--norange)">'+
       '<span class="stico">🐒</span>'+
       '<div class="cardtitle" style="color:var(--norange)">'+T().yankEye+'</div>'+
       '<div class="cardtxt" style="font-size:18px;color:var(--nyellow)">'+S.yank.dare+'</div>'+
-      '<div class="hint">'+T().yankRules+'</div>'+
+      info(T().yankRules)+''+
       '<div class="btnrow"><button class="b-gold" onclick="yankResult(true)">'+T().yankOK+'</button>'+
       '<button class="b-rd" onclick="yankResult(false)">'+T().yankKO+'</button></div></div>';
   }
@@ -4289,7 +4363,7 @@ function render(){
       '<div class="btnrow" style="flex-direction:column">'+
       '<button class="b-gold" onclick="yankTail()">'+T().gateYank+'</button>'+
       '<button class="b-ghost" onclick="stayBelow()">'+T().gateStay+'</button></div>'+
-      '<div class="hint">'+T().gateHint+'</div></div>';
+      info(T().gateHint)+'</div>';
   }
   else if(S.phase==="double"){
     const c=S.dbcard.c;
@@ -4307,7 +4381,7 @@ function render(){
       '<div class="cardtitle" style="color:var(--nviolet)">'+c.t+'</div>'+
       '<div class="cardtxt">'+c.x+'</div>'+
       '<div class="btnrow" style="flex-direction:column">'+actions+'</div>'+
-      '<div class="hint">'+T().dbHint+'</div></div>';
+      info(T().dbHint)+'</div>';
   }
   else if(S.phase==="duel"){
     const d=S.duel;
@@ -4329,7 +4403,7 @@ function render(){
           '<button class="b-gold" onclick="duelEnd('+d.a+')">'+S.players[d.a].name+'</button>'+
           '<button class="b-gold" onclick="duelEnd('+d.b+')">'+S.players[d.b].name+'</button>'+
           '<button class="b-ghost b-sm" onclick="duelEnd(null)">'+T().duelNobody+'</button>')+'</div>'+
-        '<div class="hint">'+T().duelHint+'</div></div>';
+        info(T().duelHint)+'</div>';
     }
   }
   else if(S.phase==="wheel"){
@@ -4343,7 +4417,7 @@ function render(){
       '<div class="qtext">'+S.q[0]+'</div>'+(S.showA?'<div class="atext">'+T().ans+S.q[1]+'</div>':'')+
       '<div class="btnrow">'+(!S.showA?'<button class="b-cy" onclick="S.showA=true;render();updTimer()">'+T().reveal+'</button>':
       '<button class="b-gold" onclick="tttAnswer(true)">'+T().ok+'</button><button class="b-rd" onclick="tttAnswer(false)">'+T().miss+'</button>')+'</div>'+
-      '<div class="hint">'+T().tttHint+'</div></div>';
+      info(T().tttHint)+'</div>';
     updTimer();
   }
   else if(S.phase==="card"){
@@ -4362,7 +4436,7 @@ function renderSetup(){
   document.getElementById("podiums").innerHTML="";
   document.getElementById("stage").innerHTML=
     '<div class="card"><div class="eyebrow">'+T().setupT+'</div>'+
-    '<div class="cardtxt">'+T().setupX+'</div>'+
+    info(T().setupX+'<br><br>'+T().seenInfo)+
     '<input type="text" id="pname" placeholder="'+T().pname+'" maxlength="14">'+
     '<div class="btnrow"><button class="b-cy" onclick="addPlayer()">'+T().add+'</button></div>'+
     '<div class="plist" id="plist"></div>'+
@@ -4370,7 +4444,7 @@ function renderSetup(){
     '<div class="seg" id="segdiff">'+
       ["facile","normal","difficile"].map(d=>'<button data-d="'+d+'" class="'+(AI.diff===d?"on":"")+'" onclick="setDiff(\''+d+'\')">'+T().diffShort[d]+'</button>').join("")+
     '</div>'+
-    '<div class="hint" id="seeninfo">'+T().seenInfo+'</div>'+
+    '<div class="hint" id="seeninfo" role="status"></div>'+
     '<div class="btnrow"><button class="b-ghost b-sm" onclick="resetSeen()">'+T().seenBtn+'</button>'+
     '</div>'+
     '<div class="seglbl" style="margin-top:14px">'+T().apiKeyTitle+'</div>'+
@@ -4381,7 +4455,8 @@ function renderSetup(){
 
     '<div class="btnrow"><label class="b-ghost" for="importfile" style="display:block;text-align:center;cursor:pointer;border-radius:12px;padding:13px 12px;font-family:var(--sans);letter-spacing:.12em;font-size:16px;text-transform:uppercase;border:2px solid rgba(178,108,255,.4);color:var(--cream2)">'+T().importBtn+'</label>'+
     '<input type="file" id="importfile" accept="application/json,.json" style="display:none" onchange="importGame(event)"></div>'+
-    '<div class="btnrow"><button class="b-gold" id="startbtn" onclick="tryStart()">'+T().start+'</button></div>'+
+    '<div class="btnrow"><button class="b-gold" id="startbtn" onclick="tryStart()" aria-describedby="startwhy">'+T().start+'</button></div>'+
+    '<div class="why" id="startwhy">'+T().need2Short+'</div>'+
     '<div class="goal">'+T().goal+'</div></div>';
   drawPlist();
   document.getElementById("pname").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});
@@ -4391,6 +4466,8 @@ function addPlayer(){
   if(!v)return;setupNames.push(v);i.value="";drawPlist();i.focus();
 }
 function drawPlist(){
+  const sb=document.getElementById("startbtn"),why=document.getElementById("startwhy");
+  if(sb){sb.disabled=setupNames.length<2;if(why)why.hidden=!sb.disabled}
   document.getElementById("plist").innerHTML=setupNames.map((n,i)=>
     '<div class="pi"><span>'+n+'</span><span onclick="setupNames.splice('+i+',1);drawPlist()">✕</span></div>').join("");
 }
@@ -4430,15 +4507,21 @@ seenLoad();
    tout second clic dans les 350 ms qui suivent le premier est ignoré.
    Capture-phase pour couper avant les onclick inline. */
 (function installDoubleTapGuard(){
-  const WINDOW_MS=350;
+  const WINDOW_MS=350,SAME_SPOT_PX=40;
   const last=new WeakMap();
+  let prev={t:-1e9,x:0,y:0,known:new WeakSet()};
   document.addEventListener("click",function(e){
     const b=e.target&&e.target.closest?e.target.closest("button"):null;
     if(!b)return;
     const now=performance.now();
     const t=last.get(b)||0;
     if(now-t<WINDOW_MS){e.stopImmediatePropagation();e.preventDefault();return}
+    /* l'écran vient d'être redessiné : le bouton né sous le doigt depuis le toucher
+       précédent ne reçoit pas le 2e toucher d'un double toucher (detail 0 = clavier ou VoiceOver) */
+    if(e.detail>0&&now-prev.t<WINDOW_MS&&!prev.known.has(b)&&
+       Math.hypot(e.clientX-prev.x,e.clientY-prev.y)<SAME_SPOT_PX){e.stopImmediatePropagation();e.preventDefault();return}
     last.set(b,now);
+    prev={t:now,x:e.clientX,y:e.clientY,known:new WeakSet(document.querySelectorAll("button"))};
   },true);
 })();
 
