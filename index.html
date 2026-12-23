@@ -888,6 +888,8 @@ button:disabled.b-gold{opacity:.45;cursor:not-allowed}
   body #banner.good{background:linear-gradient(180deg,rgba(77,230,168,.18),rgba(77,230,168,.03)),var(--ink2)}
   body #banner.bad{background:linear-gradient(180deg,rgba(255,77,90,.2),rgba(255,77,90,.03)),var(--ink2)}
   body #banner.fire{background:linear-gradient(180deg,rgba(255,122,61,.24),rgba(255,122,61,.04)),var(--ink2)}
+  body #banner.shield{background:linear-gradient(180deg,rgba(79,195,247,.2),rgba(79,195,247,.03)),var(--ink2);border-top:2px solid var(--nblue)}
+  body #banner.shield .btit{color:var(--nblue);text-shadow:0 0 12px rgba(79,195,247,.7)}
   body #banner .bsub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   body #banner.app{flex-direction:column;gap:4px;text-align:center}
   body #banner.app .bico,body #banner.app .bsub{display:none}
@@ -2428,9 +2430,28 @@ function mcGrid(){
    perte, aucune contrainte imposée. Il continue de gagner normalement.
 */
 function isProtected(p){return !!(p&&p.mudhut>0)}
+/* Bouclier (Unagi, carte LE BOUCLIER) : annule la prochaine perte, quelle qu'elle soit, puis se brise.
+   Rend vrai s'il vient d'absorber. À l'abri dans la Mudhut ou à 0 point, rien à perdre : il est gardé.
+   Hors bouclier : payer la Mudhut, corrections de l'animateur, échec au Paradise Pond. */
+const SHIELD_BANNER_MS=2600;
+/* Annonce en attente : une fenêtre ou un bandeau ouvert dans la foulée masquerait celui du bouclier,
+   il la reprend donc à son compte (takeShieldNote). Vidée dès que l'action en cours est finie. */
+let SHIELD_NOTE="";
+function showShield(m){banner("shield","🛡",D().DBL.find(c=>c.k==="shield").t,m,SHIELD_BANNER_MS)}
+function takeShieldNote(){const m=SHIELD_NOTE;SHIELD_NOTE="";return m}
+function withShieldNote(sub){const m=takeShieldNote();return m&&!sub.includes(m)?sub+"<br>"+m:sub}
+function shieldAbsorbs(p){
+  if(!p||!p.shield||isProtected(p)||p.score<=0)return false;
+  p.shield=false;
+  const m=T().dbShieldUsed(p.name);
+  log(m);SHIELD_NOTE=SHIELD_NOTE?SHIELD_NOTE+"<br>"+m:m;
+  showShield(SHIELD_NOTE);setTimeout(takeShieldNote,0);
+  return true;
+}
 function takePoints(p,amt){
   if(!p||!amt||amt<=0)return 0;
   if(isProtected(p)){log(T().hutSaved(p.name));return 0}
+  if(shieldAbsorbs(p))return 0;
   const b=p.score;p.score=Math.max(0,p.score-amt);
   return b-p.score;
 }
@@ -2451,6 +2472,9 @@ function triggerBamboozle(p,why){
   if(p.mudhut>0){
     log(T().bzSaved(why,p.name));
     S.bonusQ=null;endTurn();return;
+  }
+  if(shieldAbsorbs(p)){
+    fx("mudhut");showEvent("🛡",why,T().dbShieldUsed(p.name),"pop",()=>{S.bonusQ=null;endTurn()});return;
   }
   const lost=Math.floor(p.score/2);p.score-=lost;
   log(T().bzHit(why,p.name,lost,fmt(p.score)));fx("bamboozle");
@@ -2483,9 +2507,6 @@ function answer(ok,bonus){ // bonus = défi du tour relevé (+50)
     if(p.streak>=3){p.streak=0;triggerBamboozle(p,T().bz3);return}
     const applyLoss=()=>{
       p.dbl=false;
-      if(p.shield){p.shield=false;log(T().dbShieldUsed(p.name));
-        if(p.contract!==undefined&&p.contract!==null){resolveContract(p,false)}
-        S.bonusQ=null;endTurn();return}
       const lost=takePoints(p,L);
       if(lost>0){
         log(T().logMiss(p.name,L,fmt(p.score),p.streak));
@@ -2855,15 +2876,17 @@ function dblResolve(kind,arg){
     case "mirror":{
       const v=arg;
       if(isProtected(v)||isProtected(p)){log(T().hutSaved((isProtected(p)?p:v).name));fx("mudhut");done();break}
+      if(p.score!==v.score&&shieldAbsorbs(p.score>v.score?p:v)){done();break}
       const mine=p.score;p.score=v.score;v.score=mine;
       log(T().dbMirrorLog(p.name,v.name,fmt(p.score),fmt(v.score)));
       fx("mayhem");done();break}
     case "tribut":{
-      let tot=0;S.players.forEach(x=>{if(x!==p&&x.mudhut===0){const a=Math.min(25,x.score);x.score-=a;tot+=a}});
+      let tot=0;S.players.forEach(x=>{if(x!==p&&x.mudhut===0)tot+=takePoints(x,25)});
       p.score+=tot;S.turnGain+=tot;
       log(T().dbTributLog(p.name,tot));fx("gimme");done();break}
     case "impot":{
       if(isProtected(p)){log(T().hutSaved(p.name));fx("mudhut");done();break}
+      if(shieldAbsorbs(p)){done();break}
       let tot=0;S.players.forEach(x=>{if(x!==p){x.score+=25;tot+=25}});
       p.score=Math.max(0,p.score-tot);
       log(T().dbImpotLog(p.name,tot));fx("monkey");done();break}
@@ -2950,10 +2973,17 @@ function wheelEventFor(n){
 }
 /* sur un double, l'événement rare s'intercale avant la fin du tour */
 function wheelDone(){if(S.isDouble){S.isDouble=false;wheelDouble(null)}else endTurn()}
-/* dir 1 : sens horaire (chacun prend le score du précédent) ; −1 : l'inverse. Les joueurs à l'abri ne bougent pas. */
+/* dir 1 : sens horaire (chacun prend le score du précédent) ; −1 : l'inverse. Les joueurs à l'abri ne bougent pas.
+   Un bouclier qui éviterait une perte se brise : son joueur sort du manège, les autres tournent sans lui. */
 function rotateScores(dir){
-  const free=S.players.filter(x=>x.mudhut===0),k=free.length;if(k<2)return false;
-  const sc=free.map(x=>x.score);free.forEach((x,i)=>{x.score=sc[(i-dir+k)%k]});return true;
+  let free=S.players.filter(x=>x.mudhut===0);
+  while(free.length>1){
+    const k=free.length,sc=free.map((x,i)=>free[(i-dir+k)%k].score);
+    const kept=free.find((x,i)=>sc[i]<x.score&&shieldAbsorbs(x));
+    if(!kept){free.forEach((x,i)=>{x.score=sc[i]});return true}
+    free=free.filter(x=>x!==kept);
+  }
+  return false;
 }
 function wheelEarn(x,amt){x.score+=amt;if(x===cp())S.turnGain+=amt}
 function resolveWheel(n){
@@ -2967,7 +2997,7 @@ function resolveWheel(n){
   switch(id){
     case "mayhem":
       if(rotateScores(1)){log(T().mayLog);fx("mayhem");showEvent("🌪️",T().mayT,T().mayS,"spin",done)}
-      else{log(T().maySafe);btn(T().cont,"b-gold",done)}break;
+      else{if(!SHIELD_NOTE)log(T().maySafe);btn(T().cont,"b-gold",done)}break;
     case "tree":fx("tree");showEvent("🌳⏱",T().tttGo,T().tttS,"glow",()=>startTTT());break;
     case "hop":p.hopping=3;btn(T().hopGo,"b-gold",done);break;
     case "ladder":climbLadder(p,2);btn(T().ladderBtn,"b-gold",done);break;
@@ -2992,7 +3022,7 @@ function resolveWheelNew(id,w,p,box,btn){
   switch(id){
     case "pivot":
       if(rotateScores(-1)){log(wt.pivotLog);fx("mayhem");showEvent("🛋️",w.t,wt.pivotS,"spin",done)}
-      else{log(wt.pivotSafe);btn(T().cont,"b-gold",done)}break;
+      else{if(!SHIELD_NOTE)log(wt.pivotSafe);btn(T().cont,"b-gold",done)}break;
     case "mime":{
       let over=false;
       const end=ok=>{if(over)return;over=true;stopTimer();
@@ -3011,6 +3041,7 @@ function resolveWheelNew(id,w,p,box,btn){
       tvChoice(wt.crowdQ,S.players.map(x=>x.name));break;
     case "coin":
       if(Math.random()<.5){wheelEarn(p,150);log(wt.gainLog(p.name,150,fmt(p.score)));fx("jackpot");showEvent("🪙",wt.heads,wt.winS(p.name,150),"spin",done)}
+      else if(shieldAbsorbs(p)){fx("mudhut");showEvent("🛡",wt.tails,T().dbShieldUsed(p.name),"spin",done)}
       else{const lost=takePoints(p,100);
         if(lost>0){log(wt.lossLog(p.name,lost));fx("monkey");showEvent("🪙",wt.tails,wt.lossS(p.name,lost),"spin",done,false,"bad")}
         else{fx("mudhut");showEvent("🪙",wt.tails,isProtected(p)?T().hutSaved(p.name):wt.nothing(p.name),"spin",done)}}
@@ -3043,6 +3074,7 @@ function resolveWheelNew(id,w,p,box,btn){
 function wheelSteal(v,amt,icon,title){
   const p=cp(),wt=wtx(),done=wheelDone;
   const hit=()=>{
+    if(shieldAbsorbs(v)){fx("mudhut");showEvent("🛡",title,T().dbShieldUsed(v.name),"pop",done);return}
     const got=takePoints(v,amt);
     if(got>0){wheelEarn(p,got);log(wt.stealLog(p.name,got,v.name));fx("gimme");showEvent(icon,title,wt.stealS(p.name,got,v.name),"shake",done);return}
     fx("mudhut");showEvent("🛡",title,isProtected(v)?T().hutSaved(v.name):wt.nothing(v.name),"pop",done);
@@ -3130,6 +3162,7 @@ function wangoFail(){
   const p=cp(),L=D().LV[S.wango.lvl-1],loss=50*L.n;
   p.streak=(p.streak||0)+1;
   if(p.streak>=3){p.streak=0;triggerBamboozle(p,T().bz3);return}
+  if(shieldAbsorbs(p)){showEvent("🛡",T().wgFT,T().dbShieldUsed(p.name),"pop",()=>endTurn());return}
   if(p.mudhut>0)log(T().wgFailHut(p.name,L.n,p.streak));
   else{p.score=Math.max(0,p.score-loss);log(T().wgFail(p.name,L.n,loss,fmt(p.score),p.streak))}
   showEvent("💥",T().wgFT,T().wgFS(L.n,loss,S.wango.bank?fmt(S.wango.bank):0),"shake",()=>endTurn(),false,"bad");
@@ -3154,7 +3187,7 @@ function duelEnd(w){ // w = index du gagnant, ou null si personne
     const win=S.players[w],lose=S.players[w===d.a?d.b:d.a];
     win.score+=150;win.streak=0;win.combo=(win.combo||0)+1;lose.combo=0;buzz(30);
     if(lose.mudhut>0)log(T().duelHut(win.name,lose.name));
-    else lose.score=Math.max(0,lose.score-50);
+    else if(!shieldAbsorbs(lose))lose.score=Math.max(0,lose.score-50);
     log(T().duelWin(win.name,lose.name));
     showEvent("⚔️",T().duelWT(win.name),T().duelWS(win.name,lose.name),"spin",()=>{finishDuel()},true);
     return;
@@ -3222,7 +3255,8 @@ function renderGoogleButtons(c,dbl,t){
             showEvent("😇",T().angT,T().angS(p.name,p.angel),"pop",next)}
           else{log(T().angFull2);btn(T().cont,"b-gold",next)}break;
         case "steal100":btn(T().gStealB,"b-mg",()=>pickTarget(T().gStealQ,true,(v)=>{
-            withAngel(v,T().gTgt(v.name),()=>{const amt=Math.min(100,v.score);v.score-=amt;p.score+=amt;S.turnGain+=amt;
+            withAngel(v,T().gTgt(v.name),()=>{if(shieldAbsorbs(v)){next();return}
+              const amt=Math.min(100,v.score);v.score-=amt;p.score+=amt;S.turnGain+=amt;
               log(T().gStealLog(p.name,amt,v.name));next()});}));break;
         case "skip":btn(T().gSkipB,"b-mg",()=>pickTarget(T().gSkipQ,true,(v)=>{
             if(applyHostileFlag(v,'skip',true))log(T().gSkipLog(v.name));next()}));break;
@@ -3230,7 +3264,9 @@ function renderGoogleButtons(c,dbl,t){
     case "gimme":
       btn(T().gStealB,"b-mg",()=>{
         pickTarget(T().gimQ,true,(v)=>{
-          const act=()=>{const amt=v.score;v.score=0;p.score+=amt;S.turnGain+=amt;
+          const act=()=>{
+            if(shieldAbsorbs(v)){fx("mudhut");showEvent("🛡",T().gimT,T().dbShieldUsed(v.name),"pop",()=>endTurn());return}
+            const amt=v.score;v.score=0;p.score+=amt;S.turnGain+=amt;
             log(T().gimLog(p.name,v.name,fmt(amt)));fx("gimme");
             showEvent("💰",T().gimT,T().gimS(p.name,v.name,fmt(amt)),"shake",()=>endTurn(),true)};
           if(v.angel>0){askModal(T().gimTgt(v.name),[
@@ -3259,7 +3295,8 @@ function daresHTML(){
 function refreshDares(){if(S.phase==="question"||S.phase==="action"){render()}else{renderPodiums()}}
 function dareDone(i,j){const p=S.players[i];p.dares.splice(j,1);p.score+=50;
   log(T().dareDone(p.name,fmt(p.score)));refreshDares()}
-function dareSlip(i){const p=S.players[i];p.score=Math.max(0,p.score-25);
+function dareSlip(i){const p=S.players[i];if(shieldAbsorbs(p)){renderPodiums();return}
+  p.score=Math.max(0,p.score-25);
   log(T().dareSlip(p.name,fmt(p.score)));renderPodiums()}
 function dareDrop(i,j){const p=S.players[i];const d=p.dares.splice(j,1)[0];
   log(T().dareDrop(d.t,p.name));refreshDares()}
@@ -3418,6 +3455,7 @@ function updTimer(){tvSync();const e=document.getElementById("timer");if(!e)retu
 /* =============== UI GÉNÉRIQUE =============== */
 function meterHTML(){let h='<div class="meter">';for(let i=0;i<11;i++)h+='<i style="animation-delay:'+(i*0.07).toFixed(2)+'s;animation-duration:'+(0.4+Math.random()*0.35).toFixed(2)+'s"></i>';return h+'</div>'}
 function showEvent(icon,title,sub,anim,after,confetti,tone){
+  sub=withShieldNote(sub);
   hideBanner();tvEvent(icon,title,sub);
   const o=document.getElementById("overlay");
   o.innerHTML='<div class="dialog-card"><div class="evt '+anim+'"><div class="evt-ico">'+icon+'</div><div class="evt-title">'+title+'</div></div>'+(confetti?meterHTML():'')+'<div class="sub2">'+sub+'</div><button class="b-gold" onclick="hideStamp()">'+T().cont+'</button></div>';
@@ -3454,6 +3492,7 @@ function dropConfetti(o){
     c.style.transform="rotate("+Math.random()*360+"deg)";o.appendChild(c)}
 }
 function showStamp(html,sub,after,forceGold){
+  sub=withShieldNote(sub);
   hideBanner();tvEvent("",html,sub);buzz([60,50,60,50,120]);
   const o=document.getElementById("overlay");
   const gold=forceGold===true||html.includes("Golden")||html.includes("🌳");
@@ -4144,6 +4183,7 @@ function buzz(pattern){try{
   if(H){let t=0;pattern.forEach((d,i)=>{if(i%2===0){const style=d<20?"LIGHT":d<80?"MEDIUM":"HEAVY";setTimeout(()=>H.impact({style}).catch(()=>{}),t)}t+=d});return}
   if(navigator.vibrate)navigator.vibrate(pattern)}catch(e){}}
 function banner(kind,icon,title,sub,ms){
+  const shieldNext=kind==="shield"?"":takeShieldNote();   /* bouclier brisé au même moment : annoncé juste après */
   tvNote(kind,icon,title,sub,ms);
   if(kind==="good"||kind==="fire")applaud();
   const e=document.getElementById("banner");if(!e)return;
@@ -4157,7 +4197,7 @@ function banner(kind,icon,title,sub,ms){
               (sub?'<div class="bsub">'+sub+'</div>':'')+'</div>';
   cancelAnimationFrame(BANNER_RAF);
   BANNER_RAF=requestAnimationFrame(()=>{e.classList.add("show");fxpBanner(kind,e)});
-  clearTimeout(BT);BT=setTimeout(()=>e.classList.remove("show"),ms||1900);
+  clearTimeout(BT);BT=setTimeout(()=>{e.classList.remove("show");if(shieldNext)showShield(shieldNext)},ms||1900);
 }
 function hideBanner(){cancelAnimationFrame(BANNER_RAF);const e=document.getElementById("banner");if(e)e.classList.remove("show");clearTimeout(BT)}
 
