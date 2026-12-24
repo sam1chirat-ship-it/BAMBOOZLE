@@ -2215,7 +2215,7 @@ function tvDisconnect(){
    • Écran relié par recopie AirPlay ou HDMI : l'app y affiche tv.html et lui pousse les vues (TV.local).
    • Télé LG / Samsung / Panasonic du Wi-Fi : on crée une salle sur le relais, la télé ouvre tv.html?code=…
    • Autres écrans détectés : on garde le code manuel. */
-const TV_PAGE="https://sam1chirat-ship-it.github.io/BAMBOOZLE/tv.html";
+const TV_PAGE="https://bamtv.pages.dev/";   /* adresse courte : elle se tape à la télécommande */
 const TV_SCAN_MS=12000,TV_RESCAN_MS=30000;
 const TV_ICON={airplay:"📲",cast:"📡",lg:"📺",samsung:"📺",panasonic:"📺",philips:"📺",sony:"📺",androidtv:"📺",firetv:"🔥",roku:"📺",dlna:"🖼️"};
 /* Navigateur pilotable (animations complètes) ; Panasonic passe d'abord par les images DLNA. */
@@ -2460,7 +2460,7 @@ function tvModal(){
   askModal(t.title,[{l:t.go,c:"b-gold",f:submit},...back,{l:t.cancel,c:"b-ghost",x:true,f:()=>{TV.err="";TV.showCode=false;closeModal()}}]);
   const B=document.getElementById("mbtns"),sheet=B.parentNode;
   sheet.insertBefore(say("tvstat",t.hint),B);
-  sheet.insertBefore(say("tvurl",TV_PAGE.replace(/^https:\/\//,"")),B);
+  sheet.insertBefore(say("tvurl",TV_PAGE.replace(/^https:\/\/|\/$/g,"")),B);
   const i=document.createElement("input");
   i.type="text";i.id="tvcode";i.maxLength=4;i.placeholder="····";
   i.setAttribute("autocomplete","off");i.setAttribute("autocapitalize","characters");i.setAttribute("autocorrect","off");i.setAttribute("spellcheck","false");
