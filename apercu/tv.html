@@ -6,7 +6,7 @@
 <!-- Le script inline est épinglé par son empreinte : après toute modification du script,
      recalculer l'empreinte (voir ARCHITECTURE.md §12 ; test-tv-mode.mjs la vérifie).
      'unsafe-inline' n'est là que pour les très vieux navigateurs qui ignorent les empreintes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J2HN7+5QEym2pwbwBaE2X3lpGZixDJ2ETp5OSvOTsbw=' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: 'self'; connect-src 'self' https://bamboozle-tv.sam1chirat.workers.dev wss://bamboozle-tv.sam1chirat.workers.dev http://127.0.0.1:8790 ws://127.0.0.1:8790; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2sqCgNqWeLe9M4Yxzg/cU9ML9Abodx3Z2M2JD8iZoM8=' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: 'self'; connect-src 'self' https://bamboozle-tv.sam1chirat.workers.dev wss://bamboozle-tv.sam1chirat.workers.dev http://127.0.0.1:8790 ws://127.0.0.1:8790; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#120821">
@@ -48,11 +48,11 @@
   #logo .bl{opacity:.75}
   .bl{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:inherit;pointer-events:none;
     background:radial-gradient(circle,#FFD54A 0,#FFD54A 0.2rem,transparent 0.26rem) 0 0/1.6rem 0.8rem repeat-x,radial-gradient(circle,#FFD54A 0,#FFD54A 0.2rem,transparent 0.26rem) 0 100%/1.6rem 0.8rem repeat-x,radial-gradient(circle,#FFD54A 0,#FFD54A 0.2rem,transparent 0.26rem) 0 0.8rem/0.8rem 1.6rem repeat-y,radial-gradient(circle,#FFD54A 0,#FFD54A 0.2rem,transparent 0.26rem) 100% 0.8rem/0.8rem 1.6rem repeat-y;
-    -webkit-filter:drop-shadow(0 0 0.32rem #FFD54A);filter:drop-shadow(0 0 0.32rem #FFD54A);animation:blA .8s linear infinite}
+    -webkit-filter:drop-shadow(0 0 0.32rem #FFD54A);filter:drop-shadow(0 0 0.32rem #FFD54A);animation:blA .8s steps(1,end) infinite}
   .bl.b{background-position:0.8rem 0,0.8rem 100%,0 1.6rem,100% 1.6rem;animation-name:blB}
   #lsign .bl{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:inherit;pointer-events:none;
     background:radial-gradient(circle,#FFD54A 0,#FFD54A 0.36rem,transparent 0.42rem) 0 0/3.2rem 1.6rem repeat-x,radial-gradient(circle,#FFD54A 0,#FFD54A 0.36rem,transparent 0.42rem) 0 100%/3.2rem 1.6rem repeat-x,radial-gradient(circle,#FFD54A 0,#FFD54A 0.36rem,transparent 0.42rem) 0 1.6rem/1.6rem 3.2rem repeat-y,radial-gradient(circle,#FFD54A 0,#FFD54A 0.36rem,transparent 0.42rem) 100% 1.6rem/1.6rem 3.2rem repeat-y;
-    -webkit-filter:drop-shadow(0 0 0.58rem #FFD54A);filter:drop-shadow(0 0 0.58rem #FFD54A);animation:blA .8s linear infinite}
+    -webkit-filter:drop-shadow(0 0 0.58rem #FFD54A);filter:drop-shadow(0 0 0.58rem #FFD54A);animation:blA .8s steps(1,end) infinite}
   #lsign .bl.b{background-position:1.6rem 0,1.6rem 100%,0 3.2rem,100% 3.2rem;animation-name:blB}
   @keyframes blA{0%,49.9%{opacity:1}50%,100%{opacity:0}}
   @keyframes blB{0%,49.9%{opacity:0}50%,100%{opacity:1}}
@@ -339,12 +339,29 @@
   #ecard .front.rr-leg::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;
     background:linear-gradient(100deg,transparent,rgba(255,250,220,.55),transparent);animation:rrshine 3.2s ease-in-out 1.6s infinite}
   @keyframes rrshine{0%{transform:translateX(0) skewX(-18deg)}55%,100%{transform:translateX(420%) skewX(-18deg)}}
-  /* le singe : un point posé au sol, l'image est centrée dessus ; en promenade derrière le jeu, en fête devant */
+  /* le singe : un point posé au sol, l'image est centrée dessus ; il passe devant le jeu, sauf quand il se cache */
   #singe{position:fixed;left:0;top:0;width:0;height:0;z-index:0;pointer-events:none;visibility:hidden;will-change:transform}
   #singe.on{visibility:visible}
+  #singe.front{z-index:10}                         /* en promenade : devant le jeu ; sans cette classe, caché derrière */
   #singe.top{z-index:28}
+  .sg-cache #card{position:relative;z-index:12;background:#1B0F33}     /* il se cache derrière le cadre : devant les scores, derrière la question */
+  .sg-cache #banner{z-index:13}
+  .sg-assis-d #cq,.sg-assis-d #csub{padding-right:29rem}     /* assis sur le cadre : le texte laisse sa place à la queue qui pend */
+  .sg-assis-g #cq,.sg-assis-g #csub{padding-left:29rem}
   #singe img{position:absolute;display:block;max-width:none}
   .sg-ev #eico{visibility:hidden}
+  /* page secrète du portail (la réponse tapée n'arrive jamais ici) */
+  #sec{position:fixed;left:0;top:0;right:0;bottom:0;z-index:24;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 12rem;
+    background:radial-gradient(ellipse 100% 70% at 50% 105%,#5A0B18 0%,#26050C 45%,#0B0205 100%)}
+  #sect{font-family:'Monoton',var(--sans);font-size:9.6rem;line-height:1.15;letter-spacing:.09em;word-spacing:.28em;color:#FF5E72;text-shadow:0 0 1.4rem rgba(255,94,114,.9),0 0 5rem rgba(214,20,50,.6)}
+  #sect .nb{white-space:nowrap}
+  #sect .tube{display:inline-block;animation:secTube 4.3s steps(1,end) infinite}
+  @keyframes secTube{0%{opacity:1}8%{opacity:.1}9%{opacity:.46}10%{opacity:.1}11%{opacity:1}56%{opacity:.16}57%{opacity:.72}58%{opacity:.16}61%,100%{opacity:1}}
+  #secp{margin-top:3rem;max-width:118rem}
+  #secp p{margin-top:2rem;font-size:3.8rem;line-height:1.45;color:var(--cream)}
+  #seco{margin-top:4rem} #seco span{display:inline-block;margin:0 2rem;padding:.8rem 4.4rem;border-radius:1.6rem;border:.25rem solid #FF5E72;font-family:var(--sans);font-size:4.6rem;letter-spacing:.12em;color:#FFD9DE}
+  #sech{margin-top:3.4rem;font-size:2.8rem;color:rgba(255,217,222,.78)}
+  #sece{margin-top:1.6rem;min-height:4.6rem;font-family:var(--sans);font-size:3.8rem;letter-spacing:.08em;color:#FF5E72}
   /* projecteur de fête : un seul calque, seule son opacité change */
   #singev{position:fixed;left:0;top:0;right:0;bottom:0;z-index:27;pointer-events:none;opacity:0;transition:opacity .25s;
     background:radial-gradient(circle at 50% 64%,rgba(255,213,74,.34) 0%,rgba(255,122,61,.14) 22%,transparent 40%),
@@ -415,6 +432,7 @@
   </div>
 </div>
 <div id="event" hidden><div id="erays"></div><div id="ecard" hidden></div><div id="eico"></div><div id="etit"></div><div id="esub"></div></div>
+<div id="sec" hidden><div id="sect"></div><div id="secp"></div><div id="seco" hidden></div><div id="sech" hidden></div><div id="sece"></div></div>
 <div id="edge"></div>
 <div id="fxl"></div>
 <canvas id="cfx"></canvas>
@@ -596,6 +614,7 @@
   }
   function chord(fs, at, d, type, g) { for (var i = 0; i < fs.length; i++) tone(fs[i], at, d, type, g); }
   var SFX = {
+    tug: function () { tone(180, 0, .42, "sawtooth", .07, 620); tone(1400, .5, .16, "triangle", .16, 260); },
     whoosh: function () { noise(0, .4, 400, 3000, .14); },
     reveal: function () { noise(0, .25, 2200, 500, .1); tone(784, .15, .25, "triangle", .14); tone(1175, .24, .5, "sine", .12); tone(2349, .28, .6, "sine", .04); },
     good: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * .065, .3, "square", .05); }); tone(1047, .28, .8, "triangle", .1); tone(1568, .28, .8, "sine", .05); },
@@ -793,7 +812,7 @@
   }
   function scoreFx(o, from, to) {
     var good = to > from, at = mid(o.sc);
-    setTint(o, good ? "up" : "down");
+    if (!STILL) setTint(o, good ? "up" : "down");                          /* une photo figerait la couleur, qui ne dure qu'un instant */
     floatText((good ? "+" : "−") + fmt(Math.abs(to - from)), good ? "good" : "bad", at);
     if (good) {
       anim(o.root, [{ scale: "1" }, { scale: "1.14", offset: .3 }, { scale: ".97", offset: .65 }, { scale: "1" }], { duration: 560, easing: "ease-out" });
@@ -1093,7 +1112,9 @@
     var art = el("div", "art"), img = document.createElement("img");
     art.appendChild(el("b", "", CARD_GLYPH[tier])); art.appendChild(el("span", "", "n°" + parseInt(id.slice(1), 10)));
     img.className = "art"; img.alt = "";
-    img.addEventListener("load", function () { if (art.parentNode) art.parentNode.replaceChild(img, art); });
+    st.loading = img;
+    img.addEventListener("load", function () { if (st.loading === img) st.loading = null; if (art.parentNode) art.parentNode.replaceChild(img, art); });
+    img.addEventListener("error", function () { if (st.loading === img) st.loading = null; });
     img.src = "cartes/" + id + ".webp";   /* présentes seulement dans la télé de l'app (AirPlay/HDMI) ; sinon, médaillon dessiné */
     front.appendChild(art);
     flip.appendChild(back); flip.appendChild(front); box.appendChild(flip);
@@ -1311,7 +1332,7 @@
   }
   function renderEvent(v) {
     var e = v.ev && typeof v.ev === "object" ? v.ev : null;
-    var key = e ? str(e.i, 24) + "|" + str(e.t, 180) + "|" + str(e.s, 320) : "";
+    var key = e ? str(e.i, 24) + "|" + str(e.t, 180) + "|" + str(e.s, 320) + "|" + str(e.c, 20) : "";
     if (e && key !== st.evKey) {
       $("eico").textContent = str(e.i, 24);
       var cid = str(e.c, 20), isCard = CARD_RE.test(cid);
@@ -1330,6 +1351,34 @@
       st.pendingClash = false;
     }
     st.evKey = key;
+  }
+
+  /* ---------- page secrète du portail ---------- */
+  function strs(list, n, max) { return (Array.isArray(list) ? list.slice(0, n) : []).map(function (x) { return str(x, max); }).filter(Boolean); }
+  function renderSec(v) {
+    var s = v.sec && typeof v.sec === "object" ? v.sec : null, node = $("sec");
+    show(node, !!s);
+    if (!s) { st.secKey = ""; st.secMiss = 0; return; }
+    var title = str(s.t, 60), ps = strs(s.p, 6, 600), opts = strs(s.o, 2, 20), hush = str(s.h, 120), key = [title].concat(ps, opts).join("|");
+    var miss = Array.isArray(s.e) ? num(s.e[0]) : 0;
+    if (key !== st.secKey) {
+      var box = $("sect"), cut = title.indexOf("ELASMAR"), nb = el("span", "nb");
+      clear(box); clear($("secp")); clear($("seco"));
+      if (cut < 0) box.textContent = title;
+      else {                                                               /* le même tube défectueux que sur le téléphone : le A d'ELASMAR */
+        nb.appendChild(document.createTextNode("EL")); nb.appendChild(el("span", "tube", "A")); nb.appendChild(document.createTextNode("SMAR"));
+        box.appendChild(document.createTextNode(title.slice(0, cut))); box.appendChild(nb); box.appendChild(document.createTextNode(title.slice(cut + 7)));
+      }
+      ps.forEach(function (p) { $("secp").appendChild(el("p", "", p)); });
+      opts.forEach(function (o) { $("seco").appendChild(el("span", "", o)); });
+      $("sech").textContent = hush;
+      if (!st.secKey) { anim(node, [{ opacity: 0 }, { opacity: 1 }], { duration: 500 }); edgeFlash("rgba(214,60,80,.6)"); sfx("whoosh"); }
+      popChildren($("secp"), 200);
+    }
+    show($("seco"), opts.length > 0); show($("sech"), !!hush);
+    $("sece").textContent = miss ? str(s.e[1], 120) : "";
+    if (miss > (st.secMiss || 0)) { shake($("sece"), 1.2); edgeFlash("rgba(255,77,90,.5)"); sfx("bad"); }
+    st.secKey = key; st.secMiss = miss;
   }
 
   /* ---------- vainqueur ---------- */
@@ -1392,6 +1441,7 @@
     }
     if (!won) st.winKey = null;
     renderEvent(v || {});
+    renderSec(v || {});
     renderChrome();
     sgOnView(v || {});
   }
@@ -1506,9 +1556,9 @@
      la page le pose, le retourne et le fait glisser. Une seule scène à la fois ; une scène plus importante coupe la précédente.
      Sans les fichiers, sans animation, ou en diffusion d'images (DLNA), la télé marche exactement comme avant. */
   /* fiche des clips : écrite par scripts/maj-singe.mjs, ne pas modifier à la main */
-  var SG_INFO = {"sol":0.4271,"clips":{"repos":{"ms":6400,"cadre":1,"fete":false},"reflechit":{"ms":2667,"cadre":1,"fete":false},"joie":{"ms":2967,"cadre":1.42,"fete":false},"rate":{"ms":3667,"cadre":1,"fete":false},"bamboozled":{"ms":2467,"cadre":1,"fete":false},"salue":{"ms":3067,"cadre":1,"fete":false},"boude":{"ms":3667,"cadre":1,"fete":false},"unagi":{"ms":3267,"cadre":1,"fete":false},"queue":{"ms":2467,"cadre":1,"fete":false},"affame":{"ms":2267,"cadre":1,"fete":false},"couronne":{"ms":3067,"cadre":1,"fete":false},"backflip":{"ms":2667,"cadre":1.42,"fete":true},"vrille":{"ms":2467,"cadre":1.44,"fete":true},"toupie":{"ms":3867,"cadre":1.24,"fete":true},"roue":{"ms":2467,"cadre":1.42,"fete":true},"danse":{"ms":3467,"cadre":1.1,"fete":true},"kungfu":{"ms":4967,"cadre":1.55,"fete":true},"coupdepied":{"ms":3167,"cadre":1.55,"fete":true},"grue":{"ms":4267,"cadre":1.3,"fete":true},"impatient":{"ms":4467,"cadre":1,"fete":false},"doute":{"ms":4867,"cadre":1,"fete":false},"part":{"ms":267,"cadre":1,"fete":false},"marche":{"ms":533,"cadre":1,"fete":false,"vitesse":0.8408},"arrive":{"ms":267,"cadre":1,"fete":false},"guette":{"ms":3200,"cadre":1,"fete":false,"cache":0.272},"faufile":{"ms":1200,"cadre":1,"fete":false,"vitesse":0.1925},"fige":{"ms":600,"cadre":1,"fete":false},"chut":{"ms":2867,"cadre":1,"fete":false},"complote":{"ms":3067,"cadre":1,"fete":false},"ricane":{"ms":3067,"cadre":1,"fete":false},"innocent":{"ms":3067,"cadre":1,"fete":false},"tendre":{"ms":3667,"cadre":1,"fete":false},"suspendu":{"ms":3200,"cadre":1,"fete":false},"mystere":{"ms":2400,"cadre":1.2,"fete":false,"cache":0.45},"roi":{"ms":6400,"cadre":1,"fete":false},"moonva":{"ms":600,"cadre":1,"fete":false},"moonwalk":{"ms":1200,"cadre":1,"fete":false,"vitesse":0.2289},"moonfin":{"ms":600,"cadre":1,"fete":false},"popstar":{"ms":5267,"cadre":1.3,"fete":true,"chemin":[[267,0.3433],[333,0.3433],[400,0.3407],[467,0.3319],[533,0.3178],[600,0.3025],[667,0.2873],[733,0.272],[800,0.2567],[867,0.2415],[933,0.2262],[1000,0.211],[1067,0.1957],[1133,0.1804],[1200,0.1652],[1267,0.1499],[1333,0.1347],[1400,0.1194],[1467,0.1041],[1533,0.0889],[1600,0.0736],[1667,0.0584],[1733,0.0431],[1800,0.0278],[1867,0.0133],[1933,0.0035],[2000,0.0001],[2067,0],[2133,0]]},"bascule":{"ms":4367,"cadre":1.4,"fete":true},"disco":{"ms":4567,"cadre":1.22,"fete":true},"twist":{"ms":3867,"cadre":1.12,"fete":true},"breakdance":{"ms":4667,"cadre":1.55,"fete":true}}};
-  var SG = { dir: "singe/", info: null, urls: {}, node: null, prio: 0, run: 0, seq: 0, pending: false, go: null, motion: null, path: null, idleT: null, bn: null, ev: null, win: null, last: {}, q: "", big: false, leaving: false, since: 0, sizeT: null };
-  var SG_ORDER = ["joie", "popstar", "guette", "part", "marche", "moonwalk", "moonfin", "kungfu", "disco", "faufile", "fige", "chut", "rate", "mystere", "suspendu", "breakdance", "moonva", "twist", "bascule", "coupdepied", "impatient", "backflip", "innocent", "ricane", "grue", "doute", "vrille", "toupie", "complote", "tendre", "danse", "roue", "salue", "arrive",
+  var SG_INFO = {"sol":0.4271,"clips":{"repos":{"ms":6400,"cadre":1,"fete":false},"reflechit":{"ms":2667,"cadre":1,"fete":false},"joie":{"ms":2967,"cadre":1.42,"fete":false},"rate":{"ms":3667,"cadre":1,"fete":false},"bamboozled":{"ms":2467,"cadre":1,"fete":false},"salue":{"ms":3067,"cadre":1,"fete":false},"boude":{"ms":3667,"cadre":1,"fete":false},"unagi":{"ms":3267,"cadre":1,"fete":false},"queue":{"ms":4200,"cadre":1.64,"fete":false},"dos":{"ms":5200,"cadre":1.42,"fete":false},"sursaut":{"ms":2800,"cadre":1.64,"fete":false},"affame":{"ms":2267,"cadre":1,"fete":false},"couronne":{"ms":3067,"cadre":1,"fete":false},"backflip":{"ms":2667,"cadre":1.42,"fete":true},"vrille":{"ms":2467,"cadre":1.44,"fete":true},"toupie":{"ms":3867,"cadre":1.24,"fete":true},"roue":{"ms":2467,"cadre":1.42,"fete":true},"danse":{"ms":3467,"cadre":1.1,"fete":true},"kungfu":{"ms":4967,"cadre":1.55,"fete":true},"coupdepied":{"ms":3167,"cadre":1.55,"fete":true},"grue":{"ms":4267,"cadre":1.3,"fete":true},"impatient":{"ms":4467,"cadre":1,"fete":false},"doute":{"ms":4867,"cadre":1,"fete":false},"part":{"ms":267,"cadre":1,"fete":false},"marche":{"ms":533,"cadre":1,"fete":false,"vitesse":0.8408},"arrive":{"ms":267,"cadre":1,"fete":false},"guette":{"ms":3200,"cadre":1,"fete":false,"cache":0.272},"faufile":{"ms":1200,"cadre":1,"fete":false,"vitesse":0.1925},"fige":{"ms":600,"cadre":1,"fete":false},"chut":{"ms":2867,"cadre":1,"fete":false},"complote":{"ms":3067,"cadre":1,"fete":false},"ricane":{"ms":3067,"cadre":1,"fete":false},"innocent":{"ms":3067,"cadre":1,"fete":false},"tendre":{"ms":3667,"cadre":1,"fete":false},"suspendu":{"ms":3200,"cadre":1,"fete":false},"mystere":{"ms":2400,"cadre":1.2,"fete":false,"cache":0.45},"roi":{"ms":6400,"cadre":1,"fete":false},"moonva":{"ms":600,"cadre":1,"fete":false},"moonwalk":{"ms":1200,"cadre":1,"fete":false,"vitesse":0.2289},"moonfin":{"ms":600,"cadre":1,"fete":false},"popstar":{"ms":5267,"cadre":1.3,"fete":true,"chemin":[[267,0.3433],[333,0.3433],[400,0.3407],[467,0.3319],[533,0.3178],[600,0.3025],[667,0.2873],[733,0.272],[800,0.2567],[867,0.2415],[933,0.2262],[1000,0.211],[1067,0.1957],[1133,0.1804],[1200,0.1652],[1267,0.1499],[1333,0.1347],[1400,0.1194],[1467,0.1041],[1533,0.0889],[1600,0.0736],[1667,0.0584],[1733,0.0431],[1800,0.0278],[1867,0.0133],[1933,0.0035],[2000,0.0001],[2067,0],[2133,0]]},"bascule":{"ms":4367,"cadre":1.4,"fete":true},"disco":{"ms":4567,"cadre":1.22,"fete":true},"twist":{"ms":3867,"cadre":1.12,"fete":true},"breakdance":{"ms":4667,"cadre":1.55,"fete":true}}};
+  var SG = { dir: "singe/", info: null, urls: {}, node: null, prio: 0, run: 0, seq: 0, pending: false, go: null, motion: null, path: null, idleT: null, bn: null, ev: null, win: null, last: {}, q: "", big: false, leaving: false, since: 0, sizeT: null, seat: null, gate: "", sec: "" };
+  var SG_ORDER = ["joie", "popstar", "guette", "part", "marche", "moonwalk", "moonfin", "kungfu", "disco", "faufile", "fige", "chut", "rate", "mystere", "suspendu", "breakdance", "moonva", "dos", "sursaut", "twist", "bascule", "coupdepied", "impatient", "backflip", "innocent", "ricane", "grue", "doute", "vrille", "toupie", "complote", "tendre", "danse", "roue", "salue", "arrive",
     "repos", "couronne", "roi", "bamboozled", "queue", "unagi", "affame", "boude", "reflechit"];
   var SG_IDLE = 1, SG_REACT = 2, SG_EVENT = 3;                /* importance des scènes */
   var SG_EVENTS = { "🙈": "boude", "🌪️": "bamboozled", "🍣": "unagi", "🛡": "unagi", "👑": "couronne", "🌀👑": "couronne", "💥": "rate", "⏱": "rate", "×2": "bamboozled", "🪜🛖": "joie", "💰": "disco" };
@@ -1520,6 +1570,9 @@
     var url = SG.dir + "singe-" + n + ".webp";
     function ok(make) { SG.urls[n] = make; done(); }
     if (location.protocol === "file:") {
+      /* tous les clips sont dans l'app : on vérifie le premier, les autres se lisent au moment de jouer.
+         Les décoder tous d'avance (44 Mo) étouffait l'iPhone, qui dessine déjà le jeu et l'écran relié. */
+      if (n !== SG_ORDER[0]) { ok(function () { return url + "?" + (++SG.seq); }); return; }
       var im = new Image();
       im.onload = function () { ok(function () { return url + "?" + (++SG.seq); }); };
       im.onerror = done;
@@ -1542,7 +1595,7 @@
     SG.info = SG_INFO;
     SG.node = el("div", ""); SG.node.id = "singe"; SG.node.setAttribute("aria-hidden", "true");
     SG.node.appendChild(el("div", "sgi"));
-    document.body.insertBefore(SG.node, document.body.firstChild);          /* en promenade, il passe derrière le jeu */
+    document.body.insertBefore(SG.node, document.body.firstChild);
     var veil = el("div", ""); veil.id = "singev"; document.body.appendChild(veil);
     (function next() {
       var n = SG_ORDER[i++];
@@ -1610,11 +1663,11 @@
     clearTimeout(SG.idleT);
     SG.prio = prio; SG.pending = false; SG.go = null; SG.big = false; SG.leaving = false;
     if (SG.path) { SG.path.cancel(); SG.path = null; }
-    SG.node.firstChild.style.transform = ""; SG.node.removeAttribute("data-bord");
-    document.body.classList.remove("sg-fete");
+    SG.node.firstChild.style.transform = ""; SG.node.removeAttribute("data-bord"); SG.seat = null;
+    document.body.classList.remove("sg-fete"); document.body.classList.remove("sg-cache"); sgMargin("");
     if (prio !== SG_EVENT) document.body.classList.remove("sg-ev");
     SG.since = Date.now();
-    SG.node.className = prio >= SG_REACT ? "on top" : "on";
+    SG.node.className = prio >= SG_REACT ? "on top" : "on front";
     (function next() {
       if (run !== SG.run) return;
       if (i >= steps.length) return sgEnd();
@@ -1631,8 +1684,8 @@
     SG.run++; SG.prio = 0; SG.pending = false; SG.go = null;
     if (SG.motion) SG.motion.cancel();
     if (SG.path) { SG.path.cancel(); SG.path = null; }
-    SG.node.className = ""; SG.node.removeAttribute("data-clip"); SG.node.removeAttribute("data-bord");
-    document.body.classList.remove("sg-ev"); document.body.classList.remove("sg-fete");
+    SG.node.className = ""; SG.node.removeAttribute("data-clip"); SG.node.removeAttribute("data-bord"); SG.seat = null;
+    document.body.classList.remove("sg-ev"); document.body.classList.remove("sg-fete"); document.body.classList.remove("sg-cache"); sgMargin("");
     clear(SG.node.firstChild);
     sgIdle();
   }
@@ -1671,17 +1724,18 @@
   /* il file hors de l'écran par le bord le plus naturel, quel que soit ce qu'il faisait */
   function sgLeave() {
     if (SG.leaving) return;
-    var box = SG.node.firstChild, side0 = window.getComputedStyle(box).transform, now = window.getComputedStyle(SG.node).transform, far = remPx(90), side = SG.node.getAttribute("data-bord");
-    var off = side === "haut" ? "0px," + -far + "px" : side === "gauche" ? -far + "px,0px" : side === "droite" ? far + "px,0px" : "0px," + far + "px";
+    var box = SG.node.firstChild, side0 = window.getComputedStyle(box).transform, now = window.getComputedStyle(SG.node).transform, far = remPx(90), side = SG.node.getAttribute("data-bord"), layer = SG.node.className, hid = side === "cadre";
+    var off = hid ? "0px," + remPx(26) + "px" : side === "haut" ? "0px," + -far + "px" : side === "gauche" ? -far + "px,0px" : side === "droite" ? far + "px,0px" : "0px," + far + "px";
     SG.run++; SG.prio = 0;
     sgScene(SG_IDLE, [[0, function () { sgMove(now, "translate(" + off + ") " + now, 260, DROP); }], [270, function () {}]]);
+    SG.node.className = layer; if (hid) document.body.classList.add("sg-cache");                                   /* il reste derrière ce qui le cachait */
     box.style.transform = side0 === "none" ? "" : side0;                       /* il part comme il était : tourné, ou au milieu de son pas de danse */
     SG.leaving = true;
   }
   /* surgit du bas de l'écran, joue un geste, redescend */
   function sgPop(prio, n, x, w) {
     if (!sgHas(n)) return false;
-    if (prio === SG_IDLE) w = sgFit(w, sgFree().low / .68, 22);                /* en balade, sa tête reste sous la carte */
+    if (prio === SG_IDLE && sgReading()) w = sgFit(w, sgFree().low / .68, 22);      /* une question à lire : sa tête reste sous la carte */
     var y = 89;
     return sgScene(prio, [
       [0, function () { sgClip(n, w, function () { sgJump(x, y, y + w, 420); }); }],
@@ -1702,17 +1756,18 @@
     var out = n === "mystere" ? .54 : .48, full = w * out, deep = full + w * SG.info.clips[n].cache, W = sgW(), H = sgH();
     return function (part) {
       var d = deep - full * part;                                            /* distance du sol du singe derrière le bord */
+      if (side === "cadre") return sgAt(along, sgCard().t + d);
       if (side === "gauche") return sgAt(-d, along, "rotate(90deg)");
       if (side === "droite") return sgAt(W + d, along, "rotate(-90deg)");
       if (side === "haut") return sgAt(along, -d, "rotate(180deg)");
       return sgAt(along, H + d);
     };
   }
-  function sgHide(n, side, at, w, part, ms) { SG.node.style.transform = at(0); SG.node.setAttribute("data-bord", side); sgClip(n, w, function () { sgMove(at(0), at(part), ms, SPRING); }); }
+  function sgHide(n, side, at, w, part, ms) { SG.node.className = side === "cadre" ? "on front" : "on"; document.body.classList[side === "cadre" ? "add" : "remove"]("sg-cache"); SG.node.style.transform = at(0); SG.node.setAttribute("data-bord", side); sgClip(n, w, function () { sgMove(at(0), at(part), ms, SPRING); }); }
   /* d'abord les yeux, puis toute la tête, un clin d'oeil, et il file */
   function sgSpot(side, along, w) {   /* sur les côtés il se place dans la bande vide ; en bas il ne dépasse pas plus haut que la carte */
     var free = sgFree(), flank = side === "gauche" || side === "droite";
-    w = flank ? sgFit(w, free.h / .56, 24) : sgFit(w, free.low / .48, 24);
+    w = side === "cadre" ? Math.min(w, sgCard().t / .5, sgRoom()) : flank ? sgFit(w, free.h / .56, 24) : sgFit(w, free.low / .48, 24);
     return { w: w, at: sgEdge("guette", side, flank ? free.y : along, w) };
   }
   function sgLook(side, along, max) {
@@ -1725,6 +1780,16 @@
     ];
   }
   function sgPeek(side, along, w) { return sgHas("guette") && sgScene(SG_IDLE, sgLook(side, along, w)); }
+  /* la carte, en rem, là où elle se pose (sans son animation d'entrée) */
+  function sgCard() { var c = $("card"), m = $("mid"), u = remPx(1); return { l: (m.offsetLeft + c.offsetLeft) / u, t: (m.offsetTop + c.offsetTop) / u, w: c.offsetWidth / u, h: c.offsetHeight / u }; }
+  /* le côté de la carte où ce n'est pas le tour : il ne cache pas le score de celui qui joue */
+  function sgAway() { var a = $("pods").querySelector(".pod.active"), b = a && a.getBoundingClientRect(); return b && b.width && b.left + b.width / 2 > window.innerWidth * .55 ? -1 : 1; }
+  /* caché derrière le cadre du jeu : deux yeux au-dessus du bord, puis toute la tête, un clin d'oeil, et il replonge */
+  function sgRoom() { return sgCard().h / (.48 + SG.info.clips.guette.cache); }      /* la plus grande taille que le cadre cache en entier */
+  function sgBehind(w) {
+    var c = sgCard();
+    return sgHas("guette") && Math.min(sgRoom(), c.t / .5) >= 20 && sgPeek("cadre", c.l + c.w * (.5 + sgAway() * (.30 + .10 * Math.random())), w);
+  }
   /* cache-cache : on l'aperçoit, il se baisse, il est déjà ailleurs ; la troisième fois, il se montre */
   function sgSeek(w) {
     if (!sgHas("guette")) return false;
@@ -1758,7 +1823,7 @@
     w = sgFit(w, sgFree().top / .98, 30);
     var y = w * (SG.info.clips.suspendu.cadre / 2 + SG.info.sol) - 2.2, up = y - w * 1.15;                 /* le bout de la queue reste au-dessus du bord, même au plus bas du rebond */
     return sgScene(SG_IDLE, [
-      [0, function () { SG.node.style.transform = sgAt(x, up); SG.node.setAttribute("data-bord", "haut"); SG.node.className = "on top"; sgClip("suspendu", w, function () { sgMove([{ transform: sgAt(x, up) }, { transform: sgAt(x, y + 2), offset: .42 }, { transform: sgAt(x, y - 2.4), offset: .66 }, { transform: sgAt(x, y + .8), offset: .85 }, { transform: sgAt(x, y) }], sgAt(x, y), 900, "ease-in-out"); }); }],
+      [0, function () { SG.node.style.transform = sgAt(x, up); SG.node.setAttribute("data-bord", "haut"); sgClip("suspendu", w, function () { sgMove([{ transform: sgAt(x, up) }, { transform: sgAt(x, y + 2), offset: .42 }, { transform: sgAt(x, y - 2.4), offset: .66 }, { transform: sgAt(x, y + .8), offset: .85 }, { transform: sgAt(x, y) }], sgAt(x, y), 900, "ease-in-out"); }); }],
       [sgMs("suspendu") + 300, function () { sgMove([{ transform: sgAt(x, y) }, { transform: sgAt(x, y + 1.8), offset: .35 }, { transform: sgAt(x, up) }], sgAt(x, up), 480, "ease-in"); }],
       [480, function () {}]
     ]);
@@ -1770,7 +1835,6 @@
     if (!sgHas("marche")) return false;
     var moon = pace === "lune" && sgHas("moonwalk") && sgHas("moonfin") && sgHas(trick) && sgHas("part");
     var step = moon ? "moonwalk" : pace === "loup" && sgHas("faufile") && sgHas("fige") ? "faufile" : "marche", halt = moon ? "moonfin" : step === "faufile" ? "fige" : "arrive";
-    w = sgFit(w, sgFree().low / .66, 22);
     var W = sgW(), y = sgH() - 1, right = Math.random() < .5, s = right ? 1 : -1, t = moon ? -s : s, slow = step === "faufile", out = w * (slow || moon ? .3 : .5), k = moon ? .24 + Math.random() * .12 : slow ? .12 + Math.random() * .1 : .25 + Math.random() * .5;      /* à pas de loup et en moonwalk, lents, il part juste derrière le bord */
     var a = right ? -out : W + out, b = t > 0 ? W + w * .5 : -w * .5, stop = right ? W * k : W * (1 - k);
     function speed(n) { return SG.info.clips[n].vitesse * w; }                                                       /* rem par seconde */
@@ -1794,7 +1858,6 @@
   /* il surgit près d'un bord, danse, puis s'en va à reculons, en moonwalk */
   function sgSlip(w, trick) {
     if (!sgHas(trick) || !sgHas("moonva") || !sgHas("moonwalk")) return false;
-    w = sgFit(w, sgFree().low / .66, 22);
     var W = sgW(), y = sgH() - 1, left = Math.random() < .5, s = left ? -1 : 1, x = left ? W * .22 : W * .78, end = left ? -w * .5 : W + w * .5;
     var v = SG.info.clips.moonwalk.vitesse * w, x2 = x + s * v * sgMs("moonva") / 2000, ms = Math.abs(end - x2) / v * 1000;
     return sgScene(SG_IDLE, [
@@ -1803,6 +1866,30 @@
       [sgMs("moonva"), function () { sgClip("moonwalk", w, function () { sgMove(sgAt(x2, y), sgAt(end, y), ms); }); }],
       [ms, function () {}]
     ]);
+  }
+
+  /* Singe Doré : assis de dos sur le cadre, la queue pend devant. Dès qu'un joueur se lance (tug), une main invisible l'attrape :
+     il sursaute, regarde qui est là, puis se rassoit pendant l'épreuve. */
+  function sgMargin(side) { ["d", "g"].forEach(function (k) { document.body.classList[k === side ? "add" : "remove"]("sg-assis-" + k); }); }
+  function sgSeat() {
+    sgMargin(sgAway() > 0 ? "d" : "g");                                      /* avant de mesurer : la hauteur du cadre en dépend */
+    var c = sgCard(), y = c.t + .4, w = Math.max(26, Math.min(56, (y - 1) / .72));
+    return { x: sgAway() > 0 ? c.l + c.w - w * .40 : c.l + w * .40, y: y, w: w };
+  }
+  function sgSit(tug) {
+    var s = sgSeat(), x = s.x, y = s.y;
+    function put() { SG.node.style.transform = sgAt(x, y); }
+    function drop() { sgMove([{ transform: sgAt(x, -s.w * .3, "scale(.92,1.10)") }, { transform: sgAt(x, y, "scale(1.12,.84)"), offset: .58 }, { transform: sgAt(x, y - 1.2, "scale(.97,1.04)"), offset: .8 }, { transform: sgAt(x, y) }], sgAt(x, y), 620, "ease-in"); }
+    var steps = tug && sgHas("sursaut") ? [[0, function () { sgClip("sursaut", s.w, put); }], [sgMs("sursaut"), function () { sgClip("dos", s.w); }]] : [[0, function () { sgClip("dos", s.w, drop); }]];
+    if (tug) sfx("tug");
+    sgScene(SG_EVENT, steps.concat([[3600000, function () {}]]));
+    SG.seat = s; sgMargin(sgAway() > 0 ? "d" : "g");
+  }
+  /* le cadre change de hauteur avec le texte : il reste assis dessus */
+  function sgStay() {
+    var s = sgSeat(), o = SG.seat;
+    if (Math.abs(s.x - o.x) + Math.abs(s.y - o.y) < .3) return;
+    sgMove(sgAt(o.x, o.y), sgAt(s.x, s.y), 180, "ease-out"); o.x = s.x; o.y = s.y;
   }
 
   /* ---- quand rien ne se passe : une petite apparition de temps en temps ---- */
@@ -1822,14 +1909,15 @@
   function sgLife() {
     if (SG.prio || document.hidden) return sgIdle();
     var v = st.view, W = sgW(), corner = Math.random() < .5 ? W * .1 : W * .9, r = Math.random(), ok;
-    if (v && sgQuiet(v)) return sgIdle();
-    if (sgReading()) ok = r < .5 ? sgPeek("bas", corner, 32) : r < .75 ? sgPeek(corner < W / 2 ? "gauche" : "droite", 0, 30) : sgPop(SG_IDLE, sgPick(["reflechit", "impatient", "doute", "chut", "complote"], "lecture"), corner, 24);
+    if (v && (sgQuiet(v) || v.sec)) return sgIdle();
+    if (sgReading()) ok = r < .3 ? sgBehind(36) : r < .55 ? sgPeek("bas", corner, 32) : r < .75 ? sgPeek(corner < W / 2 ? "gauche" : "droite", 0, 30) : sgPop(SG_IDLE, sgPick(["reflechit", "impatient", "doute", "chut", "complote"], "lecture"), corner, 24);
     else {
-      var kind = sgDraw(["loup", "loup", "cache", "queue", "plafond", "tete", "surgit", "trot", "lune", "glisse"], "scene");
+      var kind = sgDraw(["loup", "loup", "cadre", "cache", "queue", "plafond", "tete", "surgit", "trot", "lune", "glisse"], "scene");
       if (kind === "loup") ok = sgWalk(30, sgPick(["chut", "complote", "innocent", "ricane"], "manege"), "loup");
       else if (kind === "lune") ok = sgWalk(34, sgPick(["bascule", "disco", "twist", "toupie"], "piste"), "lune");
       else if (kind === "glisse") ok = sgSlip(34, sgPick(["disco", "twist", "bascule", "danse"], "piste"));
       else if (kind === "cache") ok = sgSeek(40);
+      else if (kind === "cadre") ok = sgBehind(44);
       else if (kind === "queue") ok = sgTail(50);
       else if (kind === "plafond") ok = sgHang(46);
       else if (kind === "tete") ok = sgPeek(["bas", "gauche", "droite"][Math.floor(r * 3)], corner, 46);
@@ -1844,6 +1932,13 @@
     if (!SG.info || !sgHas("joie")) return;
     var b = v.bn && typeof v.bn === "object" ? v.bn : null, e = v.ev && typeof v.ev === "object" ? v.ev : null, won = v.screen === "winner";
     var bn = b ? b.id : null, ev = e ? str(e.i, 24) + str(e.t, 180) : "", win = won ? st.winKey : null;
+    var sec = v.sec && typeof v.sec === "object" ? str(v.sec.k, 12) : "", ph = str(v.ph, 16), gate = !e && !sec && (ph === "monkeygate" || ph === "yank") && sgHas("dos") ? ph : "";
+    if (sec !== SG.sec) {                                                  /* page secrète : il garde le secret, dans le coin */
+      SG.sec = sec;
+      if (SG.prio) sgEnd();
+      if (sec) sgPop(SG_EVENT, sec === "riddle" ? "complote" : "chut", 146, 32); else SG.ev = null;
+    }
+    if (sec) return;
     if (won) { if (win !== SG.win) { SG.win = win; sgWin(); } return; }
     if (SG.win) { SG.win = null; if (SG.prio) sgEnd(); }
     if (ev !== SG.ev) {
@@ -1853,13 +1948,16 @@
     if (bn !== SG.bn) {
       SG.bn = bn;
       var good = b && (b.k === "good" || b.k === "fire");
-      if (b && !sgQuiet(v)) {
+      if (b && !gate && !sgQuiet(v)) {
         if (e) { if (good && !SG.prio) sgFete("", true); }                 /* une carte occupe le centre : la fête reste dans le coin */
         else if (good) sgFete("", sgBusy(v));
         else if (b.k === "bad") sgPop(SG_REACT, sgPick(["rate", "boude", "tendre"], "rate"), 148, sgCorner(36));
         else if (b.k === "shield") sgPop(SG_REACT, "unagi", 148, sgCorner(36));
       }
     }
+    if (gate) { if (!SG.seat) sgSit(false); else if (gate === "yank" && SG.gate !== "yank") sgSit(true); else sgStay(); }
+    else if (SG.seat) sgLeave();
+    SG.gate = gate;
     /* il libère la place : dés, fin de chrono, ou quelque chose à lire qui arrive */
     var q = str(v.q, 700), asked = !!q && q !== SG.q, old = SG.prio === SG_IDLE || Date.now() - SG.since > 400;
     SG.q = q;
@@ -1871,13 +1969,14 @@
     clearTimeout(SG.sizeT);
     SG.sizeT = setTimeout(function () {
       if (!SG.prio) return;
-      sgEnd(); SG.ev = null; SG.win = null;
+      sgEnd(); SG.ev = null; SG.win = null; SG.sec = "";
       sgOnView(st.view || {});
     }, 200);
   }
   function sgEvent(e, ph) {
     var icon = str(e.i, 24), n = SG_EVENTS[icon];
-    if (icon === "🐒") n = /monkey|yank/.test(ph) ? "queue" : "salue";
+    if (icon === "🐒") n = ph === "yank" ? "queue" : "salue";                 /* la queue est vraiment tirée */
+    else if (icon === "🙈" && ph === "yank") n = "ricane";                      /* raté : il se moque */
     else if (!icon && /monkey|singe|scimmia/i.test(str(e.t, 180))) n = "affame";
     else if (/bamboozled/i.test(str(e.t, 180))) n = "bamboozled";
     else if (/arbre|tree|albero/i.test(str(e.t, 180))) n = "joie";
@@ -1889,9 +1988,10 @@
     }
     /* cartes du singe : il prend la place du petit dessin, au centre */
     document.body.classList.add("sg-ev");
+    if (n === "queue") sfx("tug");
     var w = 44, y = $("etit").getBoundingClientRect().top / remPx(1) + .5;          /* les pieds sur le titre */
     sgScene(SG_EVENT, [
-      [0, function () { document.body.classList.add("sg-ev"); sgClip(n, w, function () { sgMove([{ transform: sgAt(80, y, "scale(0)") }, { transform: sgAt(80, y, "scale(1.12)"), offset: .7 }, { transform: sgAt(80, y, "scale(1)") }], sgAt(80, y), 460, "ease-out"); }); }],
+      [0, function () { document.body.classList.add("sg-ev"); sgClip(n, w, function () { sgMove([{ transform: sgAt(80, y, "scale(0)") }, { transform: sgAt(80, y, "scale(1.12)"), offset: .7 }, { transform: sgAt(80, y, "scale(1)") }], sgAt(80, y), n === "queue" ? 90 : 460, "ease-out"); }); }],      /* queue tirée : tout de suite là, on voit la queue se tendre */
       [sgMs(n) + 60, function () { sgClip("repos", w); }],
       [600000, function () {}]
     ]);
@@ -1926,6 +2026,8 @@
       if (m.type === "view") onView(m.view);
       else if (m.type === "host") { st.hostOn = m.on === true; renderChrome(); }
     };
+    /* l'app attend que l'image de la carte soit là avant de photographier la page (images DLNA) */
+    window.bzPending = function () { return !!st.loading; };
     st.hostOn = true;
     setStatus("ready");
     return;
