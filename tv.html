@@ -6,7 +6,7 @@
 <!-- Le script inline est épinglé par son empreinte : après toute modification du script,
      recalculer l'empreinte (voir ARCHITECTURE.md §12 ; test-tv-mode.mjs la vérifie).
      'unsafe-inline' n'est là que pour les très vieux navigateurs qui ignorent les empreintes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2sqCgNqWeLe9M4Yxzg/cU9ML9Abodx3Z2M2JD8iZoM8=' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: 'self'; connect-src 'self' https://bamboozle-tv.sam1chirat.workers.dev wss://bamboozle-tv.sam1chirat.workers.dev http://127.0.0.1:8790 ws://127.0.0.1:8790; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aMF7sngLWNBcv5nb4snn7rsrWNcloS5gb0YriKSZJc8=' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: 'self'; connect-src 'self' https://bamboozle-tv.sam1chirat.workers.dev wss://bamboozle-tv.sam1chirat.workers.dev http://127.0.0.1:8790 ws://127.0.0.1:8790; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#120821">
@@ -1115,7 +1115,7 @@
     st.loading = img;
     img.addEventListener("load", function () { if (st.loading === img) st.loading = null; if (art.parentNode) art.parentNode.replaceChild(img, art); });
     img.addEventListener("error", function () { if (st.loading === img) st.loading = null; });
-    img.src = "cartes/" + id + ".webp";   /* présentes seulement dans la télé de l'app (AirPlay/HDMI) ; sinon, médaillon dessiné */
+    img.src = "cartes/" + id + ".webp";   /* dans l'app et sur les sites ; si l'image manque, le médaillon dessiné reste */
     front.appendChild(art);
     flip.appendChild(back); flip.appendChild(front); box.appendChild(flip);
     anim(flip, [{ transform: "translateY(6rem) scale(.5) rotateY(0deg)", opacity: 0 }, { transform: "translateY(0) scale(1) rotateY(0deg)", opacity: 1, offset: .35 },
