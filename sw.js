@@ -8,7 +8,7 @@
 // Changer CACHE_VERSION force le nettoyage des anciens caches.
 
 const CACHE_VERSION = "bamboozled-v1";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-512.png"];
+const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-512.png", "./emojis.woff2", "./sons.js"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
 self.addEventListener("install", (event) => {

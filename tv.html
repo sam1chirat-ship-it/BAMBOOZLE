@@ -6,7 +6,7 @@
 <!-- Le script inline est épinglé par son empreinte : après toute modification du script,
      recalculer l'empreinte (voir ARCHITECTURE.md §12 ; test-tv-mode.mjs la vérifie).
      'unsafe-inline' n'est là que pour les très vieux navigateurs qui ignorent les empreintes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aMF7sngLWNBcv5nb4snn7rsrWNcloS5gb0YriKSZJc8=' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: 'self'; connect-src 'self' https://bamboozle-tv.sam1chirat.workers.dev wss://bamboozle-tv.sam1chirat.workers.dev http://127.0.0.1:8790 ws://127.0.0.1:8790; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FU3PGaGauQDxVLUHpbBz1nQ8XP42X9MB7DES3qjolOY=' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com 'self'; img-src data: blob: 'self'; connect-src 'self' https://bamboozle-tv.sam1chirat.workers.dev wss://bamboozle-tv.sam1chirat.workers.dev http://127.0.0.1:8790 ws://127.0.0.1:8790; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#120821">
@@ -14,12 +14,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Monoton&family=Bebas+Neue&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
+  /* Emojis en pâte à modeler, faits dans Blender (scripts/emojis/) ; un écran qui ne lit pas cette police garde ses emojis habituels. */
+  @font-face{font-family:'Emojis';font-weight:100 900;font-display:block;src:url(emojis.woff2) format('woff2');unicode-range:U+21A9,U+23ED,U+23F1,U+23F9,U+2615,U+2694,U+2696,U+26A0,U+2705,U+270B,U+274C,U+2753,U+FE0F,U+1F0CF,U+1F1E7,U+1F1EB,U+1F1EC,U+1F1EE,U+1F1F7,U+1F1F9,U+1F300,U+1F308,U+1F310,U+1F31F,U+1F32A,U+1F333,U+1F334,U+1F363,U+1F377,U+1F381,U+1F39E,U+1F3A1,U+1F3AD,U+1F3AF,U+1F3B2,U+1F3B8,U+1F3C6,U+1F3F9,U+1F408,U+1F412,U+1F435,U+1F449,U+1F44F,U+1F451,U+1F4A5,U+1F4B0,U+1F4B5,U+1F4B8,U+1F4BE,U+1F4CB,U+1F4DC,U+1F4E1,U+1F4E5,U+1F4F2,U+1F4F5,U+1F4FA,U+1F501,U+1F507,U+1F50A,U+1F50C,U+1F50D,U+1F512,U+1F522,U+1F525,U+1F5A5,U+1F5BC,U+1F607,U+1F648,U+1F6CB,U+1F6D1,U+1F6D6,U+1F6E1,U+1F943,U+1F96A,U+1F9B5,U+1FA91,U+1FA99,U+1FA9C,U+1FA9E}
   :root{
     --ink:#120821; --ink2:#1B0F33; --ink3:#251543;
     --nyellow:#FFD54A; --nviolet:#B26CFF; --norange:#FF7A3D; --nblue:#4FC3F7; --nred:#FF4D5A; --nmint:#4DE6A8;
     --cream:#FFF4E0; --muted:#8E7FA8; --line:rgba(178,108,255,.35);
-    --sans:'Bebas Neue','Arial Narrow',Arial,sans-serif;
-    --serif:'Lora',Georgia,serif;
+    --sans:'Emojis','Bebas Neue','Arial Narrow',Arial,sans-serif;
+    --serif:'Emojis','Lora',Georgia,serif;
     --accent:var(--nviolet);
   }
   /* 1rem = 1/160 de la largeur d'un cadre 16:9 inscrit dans l'écran (12 px en 1920×1080).
@@ -43,7 +45,7 @@
 
   /* ---- barre du haut ---- */
   #top{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;height:6rem}
-  #logo{position:relative;padding:.8rem 2.2rem;border-radius:1.4rem;font-family:'Monoton',var(--sans);font-size:4.4rem;line-height:1;color:var(--nyellow);letter-spacing:.06em;
+  #logo{position:relative;padding:.8rem 2.2rem;border-radius:1.4rem;font-family:'Emojis','Monoton',var(--sans);font-size:4.4rem;line-height:1;color:var(--nyellow);letter-spacing:.06em;
     text-shadow:0 0 1.2rem rgba(255,213,74,.55),0 0 3.5rem rgba(255,122,61,.35)}
   #logo .bl{opacity:.75}
   .bl{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:inherit;pointer-events:none;
@@ -60,7 +62,7 @@
   #lonair{display:inline-block;padding:.3rem 1.4rem;border-radius:1rem;border:.25rem solid rgba(255,77,90,.35);
     font-family:var(--sans);font-size:2.4rem;letter-spacing:.16em;color:rgba(255,77,90,.5)}
   #lonair i{display:inline-block;width:1rem;height:1rem;margin-right:.8rem;border-radius:50%;background:rgba(255,77,90,.4);vertical-align:.15rem}
-  #llogo{font-family:'Monoton',var(--sans);font-size:12rem;line-height:1.05;letter-spacing:.08em;color:var(--nyellow);margin-top:1.2rem;
+  #llogo{font-family:'Emojis','Monoton',var(--sans);font-size:12rem;line-height:1.05;letter-spacing:.08em;color:var(--nyellow);margin-top:1.2rem;
     text-shadow:0 0 .8rem rgba(255,213,74,.9),0 0 2.4rem rgba(255,213,74,.6),0 0 5.6rem rgba(255,170,40,.45)}
   #ldots{margin-top:1.4rem}
   #ldots i{display:inline-block;width:1.1rem;height:1.1rem;margin:0 .9rem;border-radius:50%;opacity:.3;animation:ldot 2.4s linear infinite}
@@ -188,7 +190,7 @@
   #cbj .bjc .ci{position:absolute;left:.6rem;top:.4rem;font-size:2.2rem;line-height:1}
   #cbj .bjc .ci.br{left:auto;top:auto;right:.6rem;bottom:.4rem;transform:rotate(180deg)}
   #cbj .bjc.back{background:repeating-linear-gradient(45deg,#3b1a6e 0 .9rem,#2a1050 .9rem 1.8rem);border:.4rem solid #f1e7d2}
-  #cbj .bjc.back .cv{font-family:'Monoton',var(--sans);color:var(--nyellow);font-size:5rem;text-shadow:0 0 1rem rgba(255,213,74,.7)}
+  #cbj .bjc.back .cv{font-family:'Emojis','Monoton',var(--sans);color:var(--nyellow);font-size:5rem;text-shadow:0 0 1rem rgba(255,213,74,.7)}
   #cbj .felt{margin:.4rem auto;font-family:var(--sans);font-size:2.2rem;letter-spacing:.24em;text-transform:uppercase;
     color:rgba(255,213,74,.75);border-top:.15rem solid rgba(255,213,74,.45);border-bottom:.15rem solid rgba(255,213,74,.45);
     padding:.4rem 2.4rem;display:table;font-size:2rem}
@@ -321,7 +323,7 @@
   #cwheel .ptr{position:absolute;left:50%;top:-1rem;margin-left:-1.8rem;border-left:1.8rem solid transparent;border-right:1.8rem solid transparent;
     border-top:3.2rem solid var(--nyellow);filter:drop-shadow(0 0 1rem var(--nyellow));z-index:2}
   #cwheel .hub{position:absolute;left:50%;top:50%;width:9rem;height:9rem;margin:-4.5rem 0 0 -4.5rem;border-radius:50%;z-index:2;display:flex;align-items:center;justify-content:center;
-    background:var(--ink);border:.25rem solid var(--nyellow);box-shadow:0 0 2rem rgba(255,213,74,.5);font-family:'Monoton',var(--sans);font-size:3.4rem;color:var(--nyellow)}
+    background:var(--ink);border:.25rem solid var(--nyellow);box-shadow:0 0 2rem rgba(255,213,74,.5);font-family:'Emojis','Monoton',var(--sans);font-size:3.4rem;color:var(--nyellow)}
   #bapp{font-family:var(--sans);font-size:3.4rem;line-height:1;letter-spacing:.14em;color:var(--nmint);text-shadow:0 0 1.6rem var(--nmint);margin-bottom:.3rem;animation:apb .35s steps(1) 4}
   #bapp[hidden]{display:none}
   @keyframes apb{50%{opacity:.25}}
@@ -353,7 +355,7 @@
   /* page secrète du portail (la réponse tapée n'arrive jamais ici) */
   #sec{position:fixed;left:0;top:0;right:0;bottom:0;z-index:24;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 12rem;
     background:radial-gradient(ellipse 100% 70% at 50% 105%,#5A0B18 0%,#26050C 45%,#0B0205 100%)}
-  #sect{font-family:'Monoton',var(--sans);font-size:9.6rem;line-height:1.15;letter-spacing:.09em;word-spacing:.28em;color:#FF5E72;text-shadow:0 0 1.4rem rgba(255,94,114,.9),0 0 5rem rgba(214,20,50,.6)}
+  #sect{font-family:'Emojis','Monoton',var(--sans);font-size:9.6rem;line-height:1.15;letter-spacing:.09em;word-spacing:.28em;color:#FF5E72;text-shadow:0 0 1.4rem rgba(255,94,114,.9),0 0 5rem rgba(214,20,50,.6)}
   #sect .nb{white-space:nowrap}
   #sect .tube{display:inline-block;animation:secTube 4.3s steps(1,end) infinite}
   @keyframes secTube{0%{opacity:1}8%{opacity:.1}9%{opacity:.46}10%{opacity:.1}11%{opacity:1}56%{opacity:.16}57%{opacity:.72}58%{opacity:.16}61%,100%{opacity:1}}
@@ -579,64 +581,32 @@
   var CONFETTI = ["#FFD54A", "#FF7A3D", "#4FC3F7", "#FFF4E0", "#FF4D5A", "#4DE6A8", "#B26CFF"];
   var MINT = ["#4DE6A8", "#FFD54A", "#FFF4E0"], GOLD = ["#FFD54A", "#FFF4E0"];
 
-  /* ---- son synthétisé (aucun fichier) ----
+  /* ---- bruitages ----
+     sons.js (fabriqué par scripts/sons/) apporte BZSon, partagé avec le jeu ; il n'est chargé que si on active le son.
      Les navigateurs interdisent le son avant un geste : il reste coupé jusqu'au clic
      sur 🔇. Le choix est mémorisé et réactivé au premier clic ou appui de touche. */
   var SND_KEY = "bamboozle.tv.sound";
-  var snd = { on: false, ac: null, out: null };
+  var snd = { on: false, ac: null, js: null };
   function sndCtx() {
     if (snd.ac) return snd.ac;
-    var C = window.AudioContext || window.webkitAudioContext;
-    if (!C) return null;
-    try {
-      snd.ac = new C();
-      var comp = snd.ac.createDynamicsCompressor();
-      snd.out = snd.ac.createGain(); snd.out.gain.value = .5;
-      snd.out.connect(comp); comp.connect(snd.ac.destination);
-    } catch (e) { snd.ac = null; }
+    try { snd.ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { snd.ac = null; }
     return snd.ac;
   }
-  function tone(f, at, d, type, g, f2) {
-    var ac = snd.ac, o = ac.createOscillator(), v = ac.createGain(), t0 = ac.currentTime + at;
-    o.type = type || "triangle"; o.frequency.setValueAtTime(f, t0);
-    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + d);
-    v.gain.setValueAtTime(0, t0); v.gain.linearRampToValueAtTime(g || .12, t0 + .012); v.gain.exponentialRampToValueAtTime(.0008, t0 + d);
-    o.connect(v); v.connect(snd.out); o.start(t0); o.stop(t0 + d + .05);
+  function loadSounds() {
+    if (snd.js) return;
+    snd.js = document.createElement("script");
+    snd.js.src = "sons.js";
+    snd.js.onload = function () { if (window.BZSon) { window.BZSon.actif(snd.on, snd.ac); sfx("land"); } };
+    snd.js.onerror = function () { snd.js = null; snd.on = false; renderSoundBtn(); };   /* pas de réseau : on peut réessayer, le choix mémorisé reste */
+    document.head.appendChild(snd.js);
   }
-  function noise(at, d, f0, f1, g) {
-    var ac = snd.ac, n = Math.floor(ac.sampleRate * d), buf = ac.createBuffer(1, n, ac.sampleRate), data = buf.getChannelData(0);
-    for (var i = 0; i < n; i++) data[i] = Math.random() * 2 - 1;
-    var src = ac.createBufferSource(), bp = ac.createBiquadFilter(), v = ac.createGain(), t0 = ac.currentTime + at;
-    src.buffer = buf; bp.type = "bandpass"; bp.Q.value = 1.2;
-    bp.frequency.setValueAtTime(f0, t0); bp.frequency.exponentialRampToValueAtTime(f1, t0 + d);
-    v.gain.setValueAtTime(0, t0); v.gain.linearRampToValueAtTime(g || .2, t0 + d * .4); v.gain.linearRampToValueAtTime(0, t0 + d);
-    src.connect(bp); bp.connect(v); v.connect(snd.out); src.start(t0);
-  }
-  function chord(fs, at, d, type, g) { for (var i = 0; i < fs.length; i++) tone(fs[i], at, d, type, g); }
-  var SFX = {
-    tug: function () { tone(180, 0, .42, "sawtooth", .07, 620); tone(1400, .5, .16, "triangle", .16, 260); },
-    whoosh: function () { noise(0, .4, 400, 3000, .14); },
-    reveal: function () { noise(0, .25, 2200, 500, .1); tone(784, .15, .25, "triangle", .14); tone(1175, .24, .5, "sine", .12); tone(2349, .28, .6, "sine", .04); },
-    good: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * .065, .3, "square", .05); }); tone(1047, .28, .8, "triangle", .1); tone(1568, .28, .8, "sine", .05); },
-    bad: function () { tone(196, 0, .55, "sawtooth", .11, 98); tone(185, .02, .55, "square", .06, 92); },
-    fire: function () { noise(0, .6, 300, 5000, .16); [659, 831, 988, 1319].forEach(function (f, i) { tone(f, .1 + i * .06, .35, "square", .05); }); },
-    land: function () { tone(1568, 0, .1, "square", .04); tone(2093, .04, .25, "sine", .06); },
-    rung: function (r) { var f = 392 * Math.pow(2, r * 2 / 12); tone(f, 0, .22, "triangle", .13); tone(f * 2, .02, .18, "sine", .04); },
-    fall: function () { tone(880, 0, .7, "sawtooth", .06, 110); noise(0, .6, 3000, 300, .1); },
-    event: function () { chord([523, 659, 784], 0, .2, "sawtooth", .03); chord([587, 740, 880], .2, .2, "sawtooth", .03); chord([659, 831, 988, 1319], .4, 1.1, "sawtooth", .03); chord([330, 415, 494], .4, 1.1, "triangle", .05); },
-    dark: function () { chord([110, 116.5], 0, 1.4, "sawtooth", .07); noise(0, 1, 200, 80, .15); },
-    win: function () { SFX.event(); [1047, 1319, 1568, 2093, 2637].forEach(function (f, i) { tone(f, .9 + i * .08, .5, "square", .035); }); noise(.8, 1.2, 300, 6000, .1); },
-    roll: function () { for (var i = 0; i < 6; i++) noise(i * .07, .05, 1800 + Math.random() * 1500, 900, .12); },
-    tick: function (left) { tone(left <= 2 ? 1320 : 990, 0, .08, "square", .06); },
-    buzzer: function () { tone(150, 0, .9, "sawtooth", .12); tone(155, 0, .9, "square", .06); },
-    clash: function () { noise(0, .35, 4000, 200, .3); tone(110, .05, .6, "sawtooth", .12, 55); },
-    level: function (n) { for (var i = 0; i < n; i++) tone(523 * Math.pow(2, i * 2 / 12), i * .055, .25, "square", .045); }
-  };
-  function sfx(name, arg) { if (!snd.on || !snd.ac) return; try { SFX[name](arg); } catch (e) { /* son indisponible : on continue sans */ } }
+  function sfx(name, arg, opt) { if (snd.on && window.BZSon) window.BZSon.joue(name, arg, opt); }
   function renderSoundBtn() { $("sndbtn").textContent = snd.on ? "🔊" : "🔇"; }
   function setSound(on) {
     snd.on = !!on && !!sndCtx();
-    if (snd.on && snd.ac.state === "suspended" && snd.ac.resume) snd.ac.resume();
+    if (snd.on && snd.ac.state === "suspended" && snd.ac.resume) snd.ac.resume();   /* pendant le geste, sans attendre sons.js */
+    if (window.BZSon) window.BZSon.actif(snd.on, snd.ac);
+    else if (snd.on) loadSounds();
     try { localStorage.setItem(SND_KEY, snd.on ? "1" : "0"); } catch (e) { /* stockage indisponible */ }
     renderSoundBtn();
     sfx("land");
@@ -812,6 +782,7 @@
   }
   function scoreFx(o, from, to) {
     var good = to > from, at = mid(o.sc);
+    sfx(good ? (to - from >= 200 ? "cash" : "gain") : "loss");
     if (!STILL) setTint(o, good ? "up" : "down");                          /* une photo figerait la couleur, qui ne dure qu'un instant */
     floatText((good ? "+" : "−") + fmt(Math.abs(to - from)), good ? "good" : "bad", at);
     if (good) {
@@ -972,7 +943,7 @@
     box.appendChild(bjRow(bjSide("player", bj.pl, bj.pt), bjHand(bj.p, false)));          /* joueur en bas */
     if (bj.msg) box.appendChild(el("div", "bjmsg", str(bj.msg, 120)));
     var cards = box.querySelectorAll(".bjc:not(.back)");
-    for (var i = before; i < cards.length; i++) popIn(cards[i], (i - before) * 120);
+    for (var i = before; i < cards.length; i++) { popIn(cards[i], (i - before) * 120); sfx("card", null, { cote: true, apres: (i - before) * .12 }); }
     st.bjCount = cards.length;
   }
   /* Défi bonus du tour : [libellé, points, consigne] — visible sans voler la vedette à la question. */
@@ -997,7 +968,7 @@
 
   /* ---------- carte ---------- */
   function cardEnter() {
-    sfx("whoosh");
+    sfx("page");
     anim($("card"), [{ opacity: .2, transform: "perspective(150rem) translateY(2.4rem) translateZ(-28rem) rotateX(-34deg) rotateY(7deg)" },
                      { opacity: 1, transform: "perspective(150rem) translateY(0rem) translateZ(0rem) rotateX(3deg) rotateY(-1deg)", offset: .72 },
                      { opacity: 1, transform: "perspective(150rem) translateY(0rem) translateZ(0rem) rotateX(0deg) rotateY(0deg)" }],
@@ -1071,6 +1042,7 @@
     box.appendChild(wheel.disc); box.appendChild(el("div", "ptr")); box.appendChild(el("div", "hub", "B"));
     wheel.built = true;
   }
+  var WHEEL_CURVE = [.15, .7, .2, 1];
   function wheelAngle() {
     var m = window.getComputedStyle(wheel.disc).transform, v = m && m.match(/matrix\(([^)]+)\)/);
     if (!v) return 0;
@@ -1093,10 +1065,11 @@
     wheel.disc.style.transform = "rotate(" + from + "deg)";
     void wheel.disc.offsetWidth;   /* part de l'angle atteint par la rotation libre */
     wheel.rot = from + 720 + ((((-target - from) % 360) + 360) % 360);
-    wheel.disc.style.transition = CAN_ANIM ? "transform " + WHEEL_LAND_MS + "ms cubic-bezier(.15,.7,.2,1)" : "none";
+    wheel.disc.style.transition = CAN_ANIM ? "transform " + WHEEL_LAND_MS + "ms cubic-bezier(" + WHEEL_CURVE + ")" : "none";
     wheel.disc.style.transform = "rotate(" + wheel.rot + "deg)";
+    if (snd.on && window.BZSon && CAN_ANIM) window.BZSon.roue(from, wheel.rot, WHEEL_SEG, WHEEL_LAND_MS, WHEEL_CURVE);   /* un cran par case */
     wheel.sum = sum;
-    later2(function () { if (wheel.sum === sum) { wheel.nums[sum - 2].classList.add("won"); sfx("land"); } }, WHEEL_LAND_MS);
+    later2(function () { if (wheel.sum === sum) { wheel.nums[sum - 2].classList.add("won"); sfx("bell"); } }, WHEEL_LAND_MS);
   }
   function dieVal(x) { var n = parseInt(str(x, 2), 10); return n >= 1 && n <= 6 ? n : 0; }
 
@@ -1145,7 +1118,7 @@
         }
       }, 90);
     }
-    sfx("roll");
+    sfx("mayhem", null, { cote: true });
   }
   function stopRoll() { st.rolling = false; if (st.rollT) { clearInterval(st.rollT); st.rollT = null; } }
   /* Le cube retombe en tournant et se pose, la valeur face au public. */
@@ -1164,7 +1137,7 @@
   }
   function diceFx() {
     var d = $("cdice").childNodes;
-    sfx("land");
+    sfx("roll");
     for (var k = 0; k < d.length; k++) later2((function (n) { return function () { var at = mid(n); sparks(at, GOLD, 14, remPx(7)); shockwave(at, "#FFD54A"); }; })(d[k]), (HAS_3D ? 430 : 650) + k * 90);
     for (var i = 0; i < d.length; i++) {
       if (HAS_3D) { landDie(d[i], i); continue; }
@@ -1287,7 +1260,7 @@
                 { opacity: 1, transformOrigin: top, transform: hinge + "7deg)", offset: .84 },
                 { opacity: 1, transformOrigin: top, transform: hinge + "0deg)" }], { duration: 680, easing: "ease-out" });
     var at = mid(node);
-    sfx(kind === "good" || kind === "bad" || kind === "fire" ? kind : "land");
+    sfx(kind === "good" || kind === "bad" || kind === "fire" || kind === "shield" ? kind : "land");
     if (kind === "good") { edgeFlash("rgba(77,230,168,.5)"); shockwave(at, "#4DE6A8"); cannons(45); }
     else if (kind === "bad") { edgeFlash("rgba(255,77,90,.55)"); shake($("card"), 1.4); }
     else if (kind === "fire") { edgeFlash("rgba(255,122,61,.55)"); shockwave(at, "#FF7A3D"); sparks(at, ["#FF7A3D", "#FFD54A", "#FF4D5A"], 30, remPx(18)); cannons(30); }
@@ -1312,7 +1285,7 @@
   }
 
   /* ---------- grand événement ---------- */
-  function eventFx() {
+  function eventFx(son, isCard) {
     var pe = "perspective(70rem) ";   /* l'icône tourne sur elle-même avant de se poser */
     anim($("eico"), [{ transform: pe + "scale(0) rotateY(-540deg)" }, { transform: pe + "scale(1.3) rotateY(-35deg)", offset: .62 },
                      { transform: pe + "scale(.94) rotateY(12deg)", offset: .84 }, { transform: pe + "scale(1) rotateY(0deg)" }], { duration: 950, easing: "ease-out" });
@@ -1327,7 +1300,9 @@
       });
     anim($("esub"), [{ opacity: 0, transform: "translateY(2rem)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: 700, fill: "backwards" });
     edgeFlash("rgba(255,213,74,.45)");
-    sfx("event");
+    /* le téléphone donne le nom du son ; une carte sonne quand elle se retourne */
+    var play = function () { if (snd.on && window.BZSon && !window.BZSon.annonce(son)) sfx("event"); };
+    if (isCard) { sfx("card", null, { cote: true }); later2(play, CARD_FLIP_MS * .7); } else play();
     later2(function () { cannons(60); }, 350);
   }
   function renderEvent(v) {
@@ -1342,7 +1317,7 @@
       $("esub").textContent = str(e.s, 320);
       show($("event"), true);
       animatedText($("etit"), str(e.t, 180), true, 30, -5, 300);
-      eventFx();
+      eventFx(str(e.so, 32), isCard);
     }
     if (!e) {
       show($("event"), false);
@@ -1372,7 +1347,8 @@
       ps.forEach(function (p) { $("secp").appendChild(el("p", "", p)); });
       opts.forEach(function (o) { $("seco").appendChild(el("span", "", o)); });
       $("sech").textContent = hush;
-      if (!st.secKey) { anim(node, [{ opacity: 0 }, { opacity: 1 }], { duration: 500 }); edgeFlash("rgba(214,60,80,.6)"); sfx("whoosh"); }
+      if (!st.secKey) { anim(node, [{ opacity: 0 }, { opacity: 1 }], { duration: 500 }); edgeFlash("rgba(214,60,80,.6)"); sfx("fog"); }
+      else sfx("creak");
       popChildren($("secp"), 200);
     }
     show($("seco"), opts.length > 0); show($("sech"), !!hush);
@@ -1988,7 +1964,6 @@
     }
     /* cartes du singe : il prend la place du petit dessin, au centre */
     document.body.classList.add("sg-ev");
-    if (n === "queue") sfx("tug");
     var w = 44, y = $("etit").getBoundingClientRect().top / remPx(1) + .5;          /* les pieds sur le titre */
     sgScene(SG_EVENT, [
       [0, function () { document.body.classList.add("sg-ev"); sgClip(n, w, function () { sgMove([{ transform: sgAt(80, y, "scale(0)") }, { transform: sgAt(80, y, "scale(1.12)"), offset: .7 }, { transform: sgAt(80, y, "scale(1)") }], sgAt(80, y), n === "queue" ? 90 : 460, "ease-out"); }); }],      /* queue tirée : tout de suite là, on voit la queue se tendre */
@@ -2027,7 +2002,7 @@
       else if (m.type === "host") { st.hostOn = m.on === true; renderChrome(); }
     };
     /* l'app attend que l'image de la carte soit là avant de photographier la page (images DLNA) */
-    window.bzPending = function () { return !!st.loading; };
+    window.bzPending = function () { return !!st.loading || !!document.fonts && document.fonts.status === "loading"; };
     st.hostOn = true;
     setStatus("ready");
     return;
